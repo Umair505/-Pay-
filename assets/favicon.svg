@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="দৃষ্টি Pay">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C55DB"/><stop offset="1" stop-color="#39C4D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#g)"/>
+  <path d="M6 24c5.5-8.5 11.8-12.8 18-12.8S36.5 15.5 42 24c-5.5 8.5-11.8 12.8-18 12.8S11.5 32.5 6 24Z" fill="none" stroke="#EAF2FF" stroke-width="2.1" stroke-linejoin="round"/>
+  <g stroke="#EAF2FF" stroke-width="2.4" stroke-linecap="round">
+    <line x1="17" y1="21" x2="17" y2="27"/>
+    <line x1="21" y1="18" x2="21" y2="30"/>
+    <line x1="25" y1="15.5" x2="25" y2="32.5"/>
+    <line x1="29" y1="19" x2="29" y2="29"/>
+    <line x1="33" y1="21.5" x2="33" y2="26.5"/>
+  </g>
+</svg>

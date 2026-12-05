@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>দৃষ্টি Pay — Private voice companion for mobile money | Team Bela Biscuit</title>
+<meta name="description" content="দৃষ্টি Pay is a privacy-first voice companion for mobile money, designed with blind and low-vision people in Bangladesh. Round 1 static simulated demo for Aethermind 2026.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3E3D3">
+<meta property="og:title" content="দৃষ্টি Pay — Your voice. Your privacy. Your financial independence.">
+<meta property="og:description" content="A privacy-first voice companion for mobile money in Bangladesh. Round 1 · Simulated demo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#demo">Skip to the demo</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" aria-label="দৃষ্টি Pay home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <rect x="0" y="0" width="48" height="48" rx="14" fill="#8C3A2A"/>
+          <path d="M6 24c5.5-8.3 11.8-12.5 18-12.5S36.5 15.7 42 24c-5.5 8.3-11.8 12.5-18 12.5S11.5 32.3 6 24Z" fill="none" stroke="#FBEFE4" stroke-width="2" stroke-linejoin="round"/>
+          <g stroke="#FBEFE4" stroke-width="2.4" stroke-linecap="round">
+            <line x1="17" y1="21" x2="17" y2="27"/><line x1="21" y1="18" x2="21" y2="30"/>
+            <line x1="25" y1="15.5" x2="25" y2="32.5"/><line x1="29" y1="19" x2="29" y2="29"/>
+            <line x1="33" y1="21.5" x2="33" y2="26.5"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name"><span class="bn-word">দৃষ্টি</span> <span class="brand-pay">Pay</span></span>
+        <span class="brand-sub" data-i18n="brand.sub">Team Bela Biscuit</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Section navigation">
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="#impact" data-i18n="nav.impact">Impact</a>
+      <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn is-active" data-lang="bn" aria-pressed="true" lang="bn">বাংলা</button>
+      </div>
+      <button type="button" class="icon-btn" id="contrastToggle" aria-pressed="false">
+        <span aria-hidden="true">◐</span>
+        <span class="btn-label" data-i18n="nav.contrast">High contrast</span>
+      </button>
+    </div>
+  </div>
+  <div class="sim-strip" role="note">
+    <span class="sim-dot" aria-hidden="true"></span>
+    <strong data-i18n="sim.label">Round 1 · Simulated demo</strong>
+    <span data-i18n="sim.note">Static mockup · fictional data · no microphone, no audio, no real money</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="shell hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Aethermind 2026 · Microfinance &amp; Financial Inclusion (2.4)</span></p>
+      <h1 class="hero-title">
+        <span data-i18n="hero.h1a">Your money,</span><br>
+        <span class="accent" data-i18n="hero.h1b">in your own words.</span>
+      </h1>
+      <p class="hero-tagline" data-i18n="hero.tagline">Your voice. Your privacy. Your financial independence.</p>
+      <p class="hero-lede" data-i18n="hero.lede">দৃষ্টি Pay is a privacy-first voice companion for mobile money, built with blind and low-vision people in Bangladesh in mind. Speak a request, check the recipient and the full amount, then approve it yourself — with sensitive details hidden until you choose to reveal them.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#demo" data-i18n="hero.try">Try the demo <span aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn-ghost btn-lg" id="openWalkthrough">
+          <span class="play-glyph" aria-hidden="true">▶</span>
+          <span data-i18n="hero.watch">Watch walkthrough</span>
+          <span class="btn-hint" data-i18n="hero.watchHint">silent · 40s</span>
+        </button>
+      </div>
+
+      <ul class="trust-row">
+        <li><span class="tick" aria-hidden="true">✓</span><span data-i18n="hero.t1">You approve every transfer</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span data-i18n="hero.t2">Details stay masked by default</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span data-i18n="hero.t3">Keyboard and screen-reader first</span></li>
+      </ul>
+    </div>
+
+    <!-- Decorative Bangla-first device preview. Static, masked values only. -->
+    <div class="hero-visual" aria-hidden="true">
+      <span class="arch"></span>
+      <span class="arch-ring"></span>
+      <div class="phone">
+        <div class="ph-top"><span class="ph-title">ভয়েস ডেমো</span><span class="ph-pill">🔒 নমুনা</span></div>
+        <div class="ph-bal">
+          <span class="ph-lbl">নমুনা ব্যালেন্স</span>
+          <span class="ph-val">৳ ••••</span>
+          <span class="ph-sub">ব্যালেন্স আড়ালে আছে</span>
+        </div>
+        <p class="ph-h">কীভাবে সাহায্য করব?</p>
+        <div class="ph-wave">
+          <i></i><i></i><i></i><i></i><i></i>
+          <span class="ph-mic">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17.5" x2="12" y2="21" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="ph-req"><span class="ph-lbl">নমুনা অনুরোধ</span><span class="ph-req-text">পরিচিত কাউকে টাকা পাঠাও</span></div>
+        <div class="ph-cta">ডেমো চালু করুন <span>→</span></div>
+        <div class="ph-foot"><span class="ph-stop"><i></i>থামান</span><span>🎧</span><span>তথ্য আড়ালে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell hero-facts">
+    <dl class="fact-strip">
+      <div><dt data-i18n="hero.f1">Category</dt><dd data-i18n="hero.f1v">2.4 — Microfinance &amp; Financial Inclusion</dd></div>
+      <div><dt data-i18n="hero.f2">SDG targets</dt><dd>8.10 · 10.2</dd></div>
+      <div><dt data-i18n="hero.f3">Round 1 build</dt><dd data-i18n="hero.f3v">HTML, CSS and vanilla JS — zero dependencies</dd></div>
+      <div><dt data-i18n="hero.f4">Backend</dt><dd data-i18n="hero.f4v">None until 11 Dec 2026, 12:00 PM BST</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================ DEMO · CONVERSATION DESK ============================ -->
+<section id="demo" class="section demo-section" aria-labelledby="demo-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="demo.kicker">Interactive mockup</p>
+      <h2 id="demo-h" data-i18n="demo.h">The conversation and the pending transfer, side by side</h2>
+      <p class="section-lede" data-i18n="demo.lede">Every control below is a scripted simulation. Start the voice demo, or use the text shortcut if you prefer the keyboard. The transfer panel on the right never acts on its own.</p>
+    </div>
+
+    <div class="desk">
+
+      <!-- ---------- left rail ---------- -->
+      <aside class="desk-rail" aria-label="Demo progress and session controls">
+        <p class="rail-title" data-i18n="rail.title">Demo steps</p>
+        <ol class="rail" id="rail">
+          <li class="rail-step is-current" data-step="listen"><span class="rail-dot" aria-hidden="true">1</span><span class="rail-name" data-i18n="rail.1">Listen</span></li>
+          <li class="rail-step" data-step="verify"><span class="rail-dot" aria-hidden="true">2</span><span class="rail-name" data-i18n="rail.2">Verify recipient</span></li>
+          <li class="rail-step" data-step="review"><span class="rail-dot" aria-hidden="true">3</span><span class="rail-name" data-i18n="rail.3">Review</span></li>
+          <li class="rail-step" data-step="authorize"><span class="rail-dot" aria-hidden="true">4</span><span class="rail-name" data-i18n="rail.4">Authorize</span></li>
+          <li class="rail-step" data-step="complete"><span class="rail-dot" aria-hidden="true">5</span><span class="rail-name" data-i18n="rail.5">Complete</span></li>
+        </ol>
+
+        <div class="rail-foot">
+          <span class="chip chip-sim"><span class="sim-dot" aria-hidden="true"></span><span data-i18n="sim.short">Simulated demo</span></span>
+          <button type="button" class="btn btn-quiet btn-block" data-action="reset" data-i18n="demo.reset">Reset</button>
+        </div>
+      </aside>
+
+      <!-- ---------- centre: conversation ---------- -->
+      <div class="desk-main">
+        <header class="desk-head">
+          <div>
+            <h3 class="desk-h" data-i18n="desk.h">Voice conversation</h3>
+            <p class="desk-sub" id="deskSub" data-i18n="desk.sub">Sample transfer</p>
+          </div>
+          <button type="button" class="btn btn-stop" id="stopBtn" data-action="stop">
+            <span class="stop-sq" aria-hidden="true"></span><span data-i18n="demo.stop">Stop</span>
+          </button>
+        </header>
+
+        <div class="thread" id="thread" role="region" aria-label="Sample conversation transcript"></div>
+
+        <div class="live-region" id="liveRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="composer">
+          <span class="composer-mic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17.5" x2="12" y2="21" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="composer-text" id="composerText" data-i18n="composer.idle">Sample conversation</span>
+          <span class="composer-state" id="composerState" data-i18n="composer.ready">Ready</span>
+        </div>
+
+        <div class="desk-actions">
+          <button type="button" class="btn btn-primary" id="startBtn" data-action="start" data-i18n="demo.start">Start voice demo</button>
+          <button type="button" class="btn btn-quiet" id="textBtn" data-action="textdemo" data-i18n="demo.text">Text shortcut</button>
+          <button type="button" class="btn btn-quiet" data-action="balance" data-i18n="demo.balance">Check balance</button>
+        </div>
+        <p class="desk-note" data-i18n="demo.readyNote">The microphone graphic is a button for this scripted walkthrough. No recording happens, and no permission is requested.</p>
+      </div>
+
+      <!-- ---------- right: transfer guardian ---------- -->
+      <aside class="desk-guard" aria-labelledby="guard-h">
+        <div class="guard-top">
+          <span class="chip" id="privacyChip" data-state="off">
+            <span class="chip-glyph" aria-hidden="true">🔒</span>
+            <span id="privacyChipText" data-i18n="privacy.off">Private reveal off · Details hidden</span>
+          </span>
+        </div>
+
+        <h3 class="guard-h" id="guard-h"><span data-i18n="guard.h">Transaction Guardian</span></h3>
+
+        <div class="guard-body" id="guardBody"></div>
+
+        <div class="toggle-row">
+          <span class="toggle-copy">
+            <span class="toggle-title" data-i18n="privacy.toggle">Private reveal</span>
+            <span class="toggle-sub" data-i18n="privacy.toggleSub">Check your surroundings before revealing sample details on this screen.</span>
+          </span>
+          <button type="button" class="switch" id="privacyToggle" role="switch" aria-checked="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="sr-only" data-i18n="privacy.toggle">Private reveal</span>
+          </button>
+        </div>
+
+        <ul class="guard-list" id="guardList">
+          <li data-check="intent"><span class="gl-dot" aria-hidden="true"></span><span data-i18n="guard.g1">Request understood</span></li>
+          <li data-check="recipient"><span class="gl-dot" aria-hidden="true"></span><span data-i18n="guard.g2">Recipient verified by you</span></li>
+          <li data-check="amount"><span class="gl-dot" aria-hidden="true"></span><span data-i18n="guard.g3">Amount and fee checked</span></li>
+          <li data-check="consent"><span class="gl-dot" aria-hidden="true"></span><span data-i18n="guard.g4">Explicit approval given</span></li>
+        </ul>
+        <p class="card-foot" data-i18n="guard.foot">In the planned build, these checks run against trusted application data — never against the model's own output.</p>
+
+        <details class="history-card">
+          <summary data-i18n="hist.h">Sample transaction history</summary>
+          <ul class="hist-list" id="histList"></ul>
+          <p class="card-foot" data-i18n="hist.foot">Fictional records. Amounts and contacts stay masked until private reveal is on.</p>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEM ============================ -->
+<section id="problem" class="section band" aria-labelledby="problem-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="prob.kicker">Problem &amp; audience · 30% + 25% of Round 1</p>
+      <h2 id="problem-h" data-i18n="prob.h">Why a voice companion, and why in Bangladesh</h2>
+      <p class="section-lede" data-i18n="prob.lede">Mobile financial services reach a very large share of adults in Bangladesh. For people who are blind or have low vision, some of those flows still depend on small controls, crowded menus and details that are hard to read — or on handing the phone to someone else.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card pain">
+        <span class="pain-num" aria-hidden="true">01</span>
+        <h3 data-i18n="prob.p1h">Interfaces that assume sight</h3>
+        <p data-i18n="prob.p1b">Dense menus, small targets and low-contrast numerals make a routine transfer slow and error-prone. A wrong digit in an account number is expensive and hard to undo.</p>
+      </article>
+      <article class="card pain">
+        <span class="pain-num" aria-hidden="true">02</span>
+        <h3 data-i18n="prob.p2h">Privacy you cannot control</h3>
+        <p data-i18n="prob.p2b">Balances and amounts read aloud in a shop or a bus can be overheard. Privacy becomes a choice between knowing your own balance and keeping it to yourself.</p>
+      </article>
+      <article class="card pain">
+        <span class="pain-num" aria-hidden="true">03</span>
+        <h3 data-i18n="prob.p3h">Dependence on sighted help</h3>
+        <p data-i18n="prob.p3b">Asking a relative, shopkeeper or agent to operate the device exposes the PIN, the balance and the contact list — and makes everyday independence conditional on someone else being available.</p>
+      </article>
+    </div>
+
+    <div class="compare">
+      <h3 class="compare-h" data-i18n="prob.cmpH">What changes with a guided, masked flow</h3>
+      <div class="compare-grid">
+        <div class="cmp-col cmp-before">
+          <p class="cmp-label" data-i18n="prob.cmpA">Navigating a general-purpose screen reader</p>
+          <ul>
+            <li data-i18n="prob.cmpA1">The whole screen is read out, including the balance, wherever you are.</li>
+            <li data-i18n="prob.cmpA2">The user assembles the task from many small labels and menus.</li>
+            <li data-i18n="prob.cmpA3">A mistyped account number is only caught by reading it back digit by digit.</li>
+          </ul>
+        </div>
+        <div class="cmp-col cmp-after">
+          <p class="cmp-label" data-i18n="prob.cmpB">দৃষ্টি Pay, as designed</p>
+          <ul>
+            <li data-i18n="prob.cmpB1">Only the public status is announced; amounts appear after a deliberate reveal.</li>
+            <li data-i18n="prob.cmpB2">One spoken request becomes a structured task with a named recipient.</li>
+            <li data-i18n="prob.cmpB3">A verification step and a separate approval step sit between intent and action.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="caveat" data-i18n="prob.caveat">We make no claim that any particular provider or screen reader fails its users, and no claim to be first in this market. Market sizing, adoption figures and user outcomes are <strong>unvalidated</strong> until the pilot described in the roadmap is run with consenting participants.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section id="how" class="section" aria-labelledby="how-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="how.kicker">Technical feasibility · 15% of Round 1</p>
+      <h2 id="how-h" data-i18n="how.h">Speak → Understand → Assist → Confirm</h2>
+      <p class="section-lede" data-i18n="how.lede">The mental model users hold, and the architecture proposed for the build phase. <strong>Everything on this page today is static.</strong> No backend, database, API or AI code is in this repository before 11 December 2026, 12:00 PM Bangladesh time.</p>
+    </div>
+
+    <ol class="mental-model">
+      <li><span class="mm-n" aria-hidden="true">1</span><h3 data-i18n="how.m1h">Speak</h3><p data-i18n="how.m1b">The user states a task in Bangla or English, in their own words.</p></li>
+      <li><span class="mm-n" aria-hidden="true">2</span><h3 data-i18n="how.m2h">Understand</h3><p data-i18n="how.m2b">Speech becomes text; the model proposes a structured intent — and nothing more.</p></li>
+      <li><span class="mm-n" aria-hidden="true">3</span><h3 data-i18n="how.m3h">Assist</h3><p data-i18n="how.m3b">The task manager fills in the recipient and amount from trusted app data and asks for anything missing.</p></li>
+      <li><span class="mm-n" aria-hidden="true">4</span><h3 data-i18n="how.m4h">Confirm</h3><p data-i18n="how.m4b">The Guardian validates the request; only an explicit human approval releases it.</p></li>
+    </ol>
+
+    <figure class="arch-fig">
+      <figcaption class="arch-cap" data-i18n="how.archCap">Proposed build-phase architecture. The model's authority ends at structured intent.</figcaption>
+      <div class="arch-flow" role="img" aria-label="Architecture flow: voice input, speech recognition and structured intent sit in the interpretation layer; task manager and transaction guardian sit in the deterministic application layer; simulated wallet and private feedback sit in the action layer. Explicit user authorization is required between the guardian and the wallet.">
+        <div class="arch-lane lane-ai">
+          <p class="lane-label" data-i18n="how.laneA">Interpretation · model-assisted</p>
+          <div class="lane-nodes">
+            <span class="node">🎙<em data-i18n="how.n1">Voice input</em></span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="node">📝<em data-i18n="how.n2">Speech-to-text</em></span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="node">🧩<em data-i18n="how.n3">Structured intent</em></span>
+          </div>
+          <p class="lane-note" data-i18n="how.laneAnote">Authority ends here. The model proposes; it never approves or executes.</p>
+        </div>
+        <div class="lane-gap" aria-hidden="true">↓</div>
+        <div class="arch-lane lane-det">
+          <p class="lane-label" data-i18n="how.laneB">Deterministic application logic</p>
+          <div class="lane-nodes">
+            <span class="node">🗂<em data-i18n="how.n4">Task Manager</em></span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="node node-guard">🛡<em data-i18n="how.n5">Transaction Guardian</em></span>
+          </div>
+          <p class="lane-note" data-i18n="how.laneBnote">Validates recipient, amount and fee against trusted application data.</p>
+        </div>
+        <div class="lane-gap gate" aria-hidden="true">↓</div>
+        <p class="gate-label"><span aria-hidden="true">✋</span> <span data-i18n="how.gate">Explicit user authorization — required, never automatic</span></p>
+        <div class="lane-gap" aria-hidden="true">↓</div>
+        <div class="arch-lane lane-act">
+          <p class="lane-label" data-i18n="how.laneC">Action &amp; response</p>
+          <div class="lane-nodes">
+            <span class="node">👛<em data-i18n="how.n6">Simulated MFS wallet</em></span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="node">🎧<em data-i18n="how.n7">Private feedback</em></span>
+          </div>
+          <p class="lane-note" data-i18n="how.laneCnote">Private audio output is a planned UI decision. A web page cannot prove which device is listening, or who is nearby.</p>
+        </div>
+      </div>
+    </figure>
+
+    <div class="scope-table-wrap">
+      <h3 class="compare-h" data-i18n="how.scopeH">Round 1 scope — what runs today</h3>
+      <table class="data-table">
+        <caption class="sr-only">Round 1 scope compared with planned build-phase work</caption>
+        <thead><tr><th scope="col" data-i18n="how.c1">Capability</th><th scope="col" data-i18n="how.c2">Today (5 Dec 2026)</th><th scope="col" data-i18n="how.c3">Planned (11–20 Dec 2026)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="how.r1">Voice input</th><td class="no" data-i18n="how.r1a">Scripted button. No microphone access requested.</td><td data-i18n="how.r1b">Speech-to-text with Bangla support.</td></tr>
+          <tr><th scope="row" data-i18n="how.r2">Intent understanding</th><td class="no" data-i18n="how.r2a">Fixed strings in the page script.</td><td data-i18n="how.r2b">LLM producing a structured intent object only.</td></tr>
+          <tr><th scope="row" data-i18n="how.r3">Backend / database</th><td class="no" data-i18n="how.r3a">None. No server, no API call, no storage.</td><td data-i18n="how.r3b">FastAPI service with SQLite, written in the build window.</td></tr>
+          <tr><th scope="row" data-i18n="how.r4">Money movement</th><td class="no" data-i18n="how.r4a">Fictional numbers held in page memory.</td><td data-i18n="how.r4b">Simulated MFS wallet; real integration only with an approved partner.</td></tr>
+          <tr><th scope="row" data-i18n="how.r5">Audio output</th><td class="no" data-i18n="how.r5a">None. The page is silent.</td><td data-i18n="how.r5b">User-confirmed private output, illustrated behaviour.</td></tr>
+          <tr><th scope="row" data-i18n="how.r6">Authorization</th><td class="yes" data-i18n="how.r6a">Explicit on-screen approval, already enforced.</td><td data-i18n="how.r6b">Same rule, enforced server-side as well.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRIVACY ============================ -->
+<section id="privacy" class="section band" aria-labelledby="privacy-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="pv.kicker">Adaptive privacy</p>
+      <h2 id="privacy-h" data-i18n="pv.h">Three tiers of information</h2>
+      <p class="section-lede" data-i18n="pv.lede">The demo treats every value as belonging to one of three tiers. The tier decides whether it appears on screen, whether a screen reader announces it, and whether it is ever requested at all.</p>
+    </div>
+
+    <table class="data-table tier-table">
+      <caption class="sr-only">Privacy handling by information tier</caption>
+      <thead><tr><th scope="col" data-i18n="pv.c1">Tier</th><th scope="col" data-i18n="pv.c2">Examples</th><th scope="col" data-i18n="pv.c3">How the demo handles it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="tier t-pub" data-i18n="pv.t1">Public status</span></th><td data-i18n="pv.t1a">“Sample request received”, “Balance ready”, “Needs verification”</td><td data-i18n="pv.t1b">Shown and announced freely. Carries no amount, name or account number.</td></tr>
+        <tr><th scope="row"><span class="tier t-priv" data-i18n="pv.t2">Opt-in private detail</span></th><td data-i18n="pv.t2a">Sample balance, recipient name, account suffix, ৳505 total</td><td data-i18n="pv.t2b">Absent from the page text until private reveal is switched on, and removed again the moment it is switched off. Live announcements stay public either way.</td></tr>
+        <tr><th scope="row"><span class="tier t-never" data-i18n="pv.t3">Never requested</span></th><td data-i18n="pv.t3a">PIN, OTP, password, real account number, biometrics</td><td data-i18n="pv.t3b">No field exists for these anywhere in the mockup, and none is planned for the browser client.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2 pv-notes">
+      <div class="card">
+        <h3 data-i18n="pv.n1h">Reveal is always deliberate, and always reversible</h3>
+        <p data-i18n="pv.n1b">Private reveal is off on every fresh load and after every reset. Turning it on takes one explicit action, and the viewer can hide the details again from the conversation, the transfer panel and the history list without losing their place in the flow.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="pv.n2h">What a browser cannot promise</h3>
+        <p data-i18n="pv.n2b">The planned product reads confirmations back through the audio device the user has confirmed. A web page cannot verify which device is connected, or who is standing nearby, so we describe private audio as a planned behaviour rather than a guarantee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IMPACT ============================ -->
+<section id="impact" class="section" aria-labelledby="impact-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="sdg.kicker">UN SDG alignment · 10% of Round 1</p>
+      <h2 id="impact-h" data-i18n="sdg.h">Targets 8.10 and 10.2</h2>
+      <p class="section-lede" data-i18n="sdg.lede">Each target is paired with a measure we intend to collect in the pilot. None of these is an achieved result.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card sdg-card sdg-8">
+        <p class="sdg-tag">SDG 8.10</p>
+        <h3 data-i18n="sdg.h8">Expand access to banking and financial services for all</h3>
+        <p data-i18n="sdg.b8">Mobile money is already widely used in Bangladesh. The gap we target is not availability but <em>independent</em> use: completing a transfer without handing the device to another person.</p>
+      </article>
+      <article class="card sdg-card sdg-10">
+        <p class="sdg-tag">SDG 10.2</p>
+        <h3 data-i18n="sdg.h10">Empower and promote inclusion, irrespective of disability</h3>
+        <p data-i18n="sdg.b10">Design decisions are made with blind and low-vision users rather than retro-fitted: masked by default, explicit approval, keyboard parity with voice.</p>
+      </article>
+    </div>
+
+    <table class="data-table">
+      <caption class="sr-only">Planned pilot measures</caption>
+      <thead><tr><th scope="col" data-i18n="sdg.c1">Planned measure</th><th scope="col" data-i18n="sdg.c2">How it would be assessed</th><th scope="col" data-i18n="sdg.c3">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="sdg.m1">Task completion rate</th><td data-i18n="sdg.m1a">Share of attempted sample transfers reaching the completion screen in a moderated session.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
+        <tr><th scope="row" data-i18n="sdg.m2">Unassisted completion</th><td data-i18n="sdg.m2a">Share completed with no sighted assistance, recorded by the facilitator.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
+        <tr><th scope="row" data-i18n="sdg.m3">Recipient and amount accuracy</th><td data-i18n="sdg.m3a">Approved request compared against the task card given to the participant.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
+        <tr><th scope="row" data-i18n="sdg.m4">Ability to stop before approval</th><td data-i18n="sdg.m4a">Share of participants who can abandon a flow on request, at any step.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
+        <tr><th scope="row" data-i18n="sdg.m5">Safe handling of sensitive values</th><td data-i18n="sdg.m5a">Audit that no amount or name appears in public announcements while reveal is off.</td><td class="partial" data-i18n="sdg.partial">Checked in this mockup</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ ROADMAP / BUSINESS ============================ -->
+<section id="roadmap" class="section band" aria-labelledby="roadmap-h">
+  <div class="shell">
+    <div class="section-head">
+      <p class="section-kicker" data-i18n="rm.kicker">Business model &amp; scalability · 20% of Round 1</p>
+      <h2 id="roadmap-h" data-i18n="rm.h">Free for the user, funded by institutions</h2>
+      <p class="section-lede" data-i18n="rm.lede">A B2B2C model: the people who most need the companion never pay for it. Revenue comes from the institutions whose accessibility obligations it helps meet.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card rev">
+        <h3 data-i18n="rm.r1h">Accessibility pilots</h3>
+        <p class="rev-fig" data-i18n="rm.r1f">৳25,000–৳50,000</p>
+        <p class="rev-note" data-i18n="rm.illus">Illustrative assumption from the team brief. Not a quoted or contracted price.</p>
+        <p data-i18n="rm.r1b">A scoped pilot with a disability-inclusion organisation or an MFS provider, run with consenting participants.</p>
+      </article>
+      <article class="card rev">
+        <h3 data-i18n="rm.r2h">Institutional subscription</h3>
+        <p class="rev-fig" data-i18n="rm.r2f">৳15,000–৳30,000/month</p>
+        <p class="rev-note" data-i18n="rm.illus">Illustrative assumption from the team brief. Not a quoted or contracted price.</p>
+        <p data-i18n="rm.r2b">Ongoing access for a partner's customers, with support and updates.</p>
+      </article>
+      <article class="card rev">
+        <h3 data-i18n="rm.r3h">Integration &amp; audit work</h3>
+        <p class="rev-fig" data-i18n="rm.r3f">Project-based</p>
+        <p class="rev-note" data-i18n="rm.illus2">No figure assumed. Scope would be set per partner.</p>
+        <p data-i18n="rm.r3b">Provider-specific integration modules and accessibility audits of existing flows.</p>
+      </article>
+    </div>
+
+    <ol class="timeline">
+      <li><span class="tl-when" data-i18n="rm.t1w">Now · Round 1</span><h3 data-i18n="rm.t1h">Static mockup &amp; validation plan</h3><p data-i18n="rm.t1b">This deployed frontend, the pitch and the documented plan. No backend code exists yet.</p></li>
+      <li><span class="tl-when" data-i18n="rm.t2w">11–20 Dec 2026</span><h3 data-i18n="rm.t2h">Build phase</h3><p data-i18n="rm.t2b">If qualified: React/Vite client, FastAPI service, SQLite, speech-to-text and intent parsing — all written inside the window, committed on at least 8 of the 10 days, from each coding member's own account.</p></li>
+      <li><span class="tl-when" data-i18n="rm.t3w">Post-competition</span><h3 data-i18n="rm.t3h">Small moderated pilot</h3><p data-i18n="rm.t3b">A handful of consenting blind and low-vision participants, with a disability-inclusion partner, measuring the indicators above.</p></li>
+      <li><span class="tl-when" data-i18n="rm.t4w">Later</span><h3 data-i18n="rm.t4h">Approved provider partnership</h3><p data-i18n="rm.t4b">Only with an authorised MFS or banking partner, under their compliance review. No provider has committed to anything today.</p></li>
+      <li><span class="tl-when" data-i18n="rm.t5w">Scale</span><h3 data-i18n="rm.t5h">Reusable provider modules</h3><p data-i18n="rm.t5b">A shared companion layer that additional providers can adopt without rebuilding the guardian or the privacy model.</p></li>
+    </ol>
+
+    <div class="limits">
+      <h3 data-i18n="rm.limH">Known limitations we are not hiding</h3>
+      <ul>
+        <li data-i18n="rm.lim1">No user research has been completed yet; every usability claim here is a design intention.</li>
+        <li data-i18n="rm.lim2">Bangla speech recognition quality across dialects is unproven for this use case.</li>
+        <li data-i18n="rm.lim3">No MFS provider has reviewed, approved or agreed to integrate with this project.</li>
+        <li data-i18n="rm.lim4">Market size, revenue figures and outcome data in this submission are unvalidated assumptions.</li>
+        <li data-i18n="rm.lim5">A browser cannot guarantee that audio output is private, so that remains a planned behaviour.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer" id="team">
+  <div class="shell footer-grid">
+    <div>
+      <p class="foot-brand"><span class="bn-word">দৃষ্টি</span> <span class="brand-pay">Pay</span></p>
+      <p class="foot-tag" data-i18n="hero.tagline">Your voice. Your privacy. Your financial independence.</p>
+      <p class="foot-team" data-i18n="foot.team">Built by Team Bela Biscuit for Aethermind 2026, hosted by BRAC University Computer Club. Category 2.4 — Microfinance &amp; Financial Inclusion.</p>
+    </div>
+    <div>
+      <p class="foot-h" data-i18n="foot.linksH">On this page</p>
+      <ul class="foot-links">
+        <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+        <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+        <li><a href="#impact" data-i18n="nav.impact">Impact</a></li>
+        <li><a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h" data-i18n="foot.discH">Disclosure</p>
+      <p class="foot-disc" data-i18n="foot.disc">This page is a static simulated mockup. It makes no network requests, requests no permissions, stores nothing, plays no audio and moves no money. All names, balances and account numbers are fictional. AI, API and dependency disclosures are in the repository README, as required by Rulebook §7.2.</p>
+      <p class="foot-licence" data-i18n="foot.licence">Source released under the MIT License.</p>
+    </div>
+  </div>
+  <div class="shell foot-base">
+    <p>© 2026 Team Bela Biscuit · <span data-i18n="sim.label">Round 1 · Simulated demo</span></p>
+  </div>
+</footer>
+
+</main>
+
+<!-- Persistent Stop, pinned on small screens while a flow is active -->
+<div class="stop-dock" id="stopDock" hidden>
+  <button type="button" class="btn btn-stop btn-block" data-action="stop">
+    <span class="stop-sq" aria-hidden="true"></span><span data-i18n="demo.stopFlow">Stop the demo flow</span>
+  </button>
+</div>
+
+<!-- ============================ WALKTHROUGH DIALOG ============================ -->
+<div class="modal" id="walkthrough" role="dialog" aria-modal="true" aria-labelledby="wt-h" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <h2 id="wt-h" data-i18n="wt.h">Silent walkthrough</h2>
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close walkthrough">✕</button>
+    </div>
+    <p class="modal-sub" data-i18n="wt.sub">A no-audio tour of the same five steps. Nothing here is a recording of a real transaction.</p>
+    <div class="wt-stage" id="wtStage" aria-live="polite">
+      <p class="wt-step" id="wtStep"></p>
+      <p class="wt-body" id="wtBody"></p>
+      <div class="wt-bar"><span id="wtBar"></span></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-quiet" id="wtPrev" data-i18n="wt.prev">Back</button>
+      <button type="button" class="btn btn-quiet" id="wtPlay" data-i18n="wt.pause">Pause</button>
+      <button type="button" class="btn btn-primary" id="wtNext" data-i18n="wt.next">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
