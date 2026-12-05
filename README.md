@@ -12,24 +12,13 @@ Category **2.4 — Microfinance & Financial Inclusion** · SDG targets **8.10** 
 🟠 **Round 1 · Simulated demo** — this repository contains a **static frontend mockup only**.
 No backend, no database, no API integration, no AI/ML implementation, no microphone, no audio, no real money.
 
-[**▶ Try the live demo**](#1-demo-links) · [Walkthrough](#2-the-transfer-end-to-end) · [Round 1 scope](#4-round-1-scope--what-actually-runs-today) · [Architecture](#5-planned-architecture-and-the-model-authority-boundary) · [Disclosures](#9-submission-links-and-ai--api--third-party-disclosure)
+[Walkthrough](#2-the-transfer-end-to-end) · [Round 1 scope](#4-round-1-scope--what-actually-runs-today) · [Architecture](#5-planned-architecture-and-the-model-authority-boundary) · [Disclosures](#9-ai-api-and-third-party-disclosure)
 
 </div>
 
 ---
 
-## 1. Demo links
-
-| What | Link | Status |
-| --- | --- | --- |
-| 🖥 **Deployed frontend mockup** | `<ADD DEPLOYED URL>` | ⚠️ **To be filled in by the team** — see [§8 Hosting](#8-quick-start-stack-and-hosting) |
-| 📊 Pitch deck / Lean Canvas (Google Drive PDF, ≤7 pages) | `<ADD GOOGLE DRIVE LINK>` | ⚠️ To be filled in, access **“Anyone with the link can view”** |
-| 🎬 Pitch video (YouTube, ≤3 min) | `<ADD YOUTUBE LINK>` | ⚠️ To be filled in, public or unlisted |
-| 💻 This repository | *(you are here)* | ✅ Public, MIT licensed |
-
-> **Honesty note.** The four placeholders above are deliberately not filled with guessed URLs. Replace each one before submitting the Round 1 form, and verify each link opens in a logged-out browser.
-
-### Table of contents
+## 1. Table of contents
 
 | Section | |
 | --- | --- |
@@ -40,29 +29,28 @@ No backend, no database, no API integration, no AI/ML implementation, no microph
 | [6. Privacy handling](#6-privacy-handling) | Three-tier matrix |
 | [7. Business, SDG and limitations](#7-business-model-sdg-impact-and-limitations) | Revenue, roadmap, measures |
 | [8. Quick start, stack and hosting](#8-quick-start-stack-and-hosting) | Run it locally, deploy it |
-| [9. Submission links and disclosure](#9-submission-links-and-ai--api--third-party-disclosure) | Rulebook §7.2 |
+| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) | Rulebook §7.2 |
 
 ### Design and language
 
-The interface combines two of the team's ten UI concepts: the **Bangla First** palette and typography (warm sand and clay, Bangla leading the page) with the **Conversation Desk** layout (the conversation and the pending transfer side by side, so the user can check the context before approving).
+The design draws on **Bangla First** and **Conversation Desk**. Guided dialogue and a transfer review panel help users check the context before approving.
 
-The page **opens in Bangla**, which is the primary audience's language; **EN** in the header switches the whole interface, including the numerals (৳৫০৫ / ৳505), without losing the current step.
+Use the language control to switch between Bangla and English. Sample amounts appear using the selected numerals (৳৫০৫ / ৳505).
 
 ---
 
 ## 2. The transfer, end to end
 
-![Animated capture of the দৃষ্টি Pay conversation desk in Bangla: a sample voice request arrives masked, the Guardian reports that two saved contacts share the name and keeps both hidden until private reveal is switched on, the user picks রহিম আহমেদ ••২৪১৮ and verifies them, the transfer panel shows ৳৫০০ plus a ৳৫ illustrative fee for a ৳৫০৫ total, an explicit approval button is pressed, and the simulated transfer completes with the demo wallet moving to ৳৪,৪৯৫.](docs/media/demo.gif)
+![Animated capture of the দৃষ্টি Pay mockup: start the sample request, reveal fictional transfer details, verify the recipient, review the ৳505 total and explicitly approve the simulated transfer.](docs/media/demo.gif)
 
-<sub>Recorded from the finished mockup in this repository with [`tools/capture.py`](tools/capture.py). Silent, 12 seconds, fictional data throughout, captured in the default Bangla interface. Still frame: [`docs/media/demo-poster.png`](docs/media/demo-poster.png) · English view: [`docs/media/shot-review.png`](docs/media/shot-review.png).</sub>
+<sub>Silent capture of the static mockup with fictional data. Still frame: [demo poster](docs/media/demo-poster.png) · [English review screen](docs/media/shot-review.png).</sub>
 
 **The same walkthrough in text**, for anyone who cannot see the animation:
 
 | # | Stage | What the user does | What the screen says publicly | What stays hidden |
 | --- | --- | --- | --- | --- |
 | 1 | **Listen** | Presses **Start voice demo** (or the text shortcut) | “Sample request received.” | The words of the request itself |
-| 2a | **Choose** | Two saved contacts share the name, so the Guardian stops and asks which one was meant | “Two contacts match. A choice is needed.” | Both names and account suffixes, until reveal |
-| 2b | **Verify recipient** | Picks a contact, then presses **Verify recipient** | “Contact chosen. Verification needed.” | Name and account suffix, until reveal |
+| 2 | **Verify recipient** | Reveals the fictional contact and checks it before pressing **Verify recipient** | “A recipient needs your review.” | Name and account suffix, until reveal |
 | 3 | **Review** | Reads the receipt, presses **Continue to approval** | “Review the transfer before approving.” | ৳500 amount, ৳5 fee, ৳505 total |
 | 4 | **Authorize** | Presses **Approve demo transfer** — or **Cancel** | “Approval step. Nothing has been sent.” | The total, until reveal |
 | 5 | **Complete** | Reads the static receipt | “Simulated transfer complete.” | Reference and new balance, until reveal |
@@ -78,8 +66,6 @@ The page **opens in Bangla**, which is the primary audience's language; **EN** i
 | **Total deduction** | **৳505** |
 | Demo wallet before → after | ৳5,000 → **৳4,495** |
 
-The arithmetic above is the sample from the project brief. It is independent of any balance shown in the pitch video's opening problem scene.
-
 ### The same screen in Bangla
 
 <div align="center">
@@ -91,11 +77,10 @@ Switching to **বাংলা** changes the document `lang`, every control labe
 <details>
 <summary><strong>Rules the demo enforces (and you can test yourself)</strong></summary>
 
-- **Ambiguity stops the flow.** Two saved contacts share the name “Rahim”, so the Guardian will not guess. It asks, and the flow waits for an explicit choice.
-- **A masked contact cannot be chosen.** While private reveal is off, the two options are not rendered at all — only a locked prompt. Invoking the choice handler from the console while masked is refused.
+- **Recipient details stay masked until reveal.** Enable private reveal to check the fictional name and account suffix before verifying.
 - **Approval is gated.** The approve button stays disabled until the recipient is verified, the review has been reached, **and** private reveal is on. Calling the button from the console on a fresh page does nothing.
 - **Approval happens exactly once.** Repeated clicks after completion leave the demo wallet at ৳4,495.
-- **Cancel and Stop are always available.** Either one clears unconfirmed work and cancels queued transitions; the demo wallet is untouched. <kbd>Esc</kbd> also stops an active flow.
+- **Cancel and Stop discard unconfirmed work.** Cancel at approval or use Stop during an active flow. The balance stays unchanged for that pending request. <kbd>Esc</kbd> also stops an active flow.
 - **Stop after completion** leaves the completed example on screen rather than erasing it.
 - **Reset** starts a brand-new masked session: reveal off, wallet back to ৳5,000.
 - **No PIN, OTP, password or biometric field exists anywhere in the mockup.**
@@ -106,7 +91,7 @@ Switching to **বাংলা** changes the document `lang`, every control labe
 
 ## 3. The problem and who we build for
 
-Mobile financial services reach a very large share of adults in Bangladesh. For people who are blind or have low vision, some of those flows still depend on small controls, crowded menus and details that are hard to read — or on handing the phone to someone else.
+Mobile financial services are widely used in Bangladesh. For people who are blind or have low vision, some flows still involve small controls, crowded menus, details that are hard to read, or reliance on someone else.
 
 | Pain point | What it costs the user |
 | --- | --- |
@@ -118,19 +103,24 @@ Mobile financial services reach a very large share of adults in Bangladesh. For 
 
 | Pillar | Answers | How it shows up in the mockup |
 | --- | --- | --- |
-| **Conversational guidance** | Interfaces that assume sight | One spoken request becomes a structured task; the user never assembles it from menus |
+| **Conversational guidance** | Interfaces that assume sight | The scripted request demonstrates how a guided task can replace a sequence of menus. |
 | **Adaptive privacy** | Privacy you cannot control | Everything sensitive is masked by default; reveal is deliberate and instantly reversible |
 | **Deterministic Transaction Guardian + explicit authorization** | Dependence on sighted help, and the cost of a mistake | Verification and approval are separate, visible, human-held steps |
 
 **Primary audience.** Blind and low-vision adults in Bangladesh who already use mobile financial services. **Potential partners:** MFS providers, banks, fintechs, and disability-inclusion organisations.
 
-> ⚠️ **Validation status.** We make no claim that any particular provider or screen reader fails its users, and no claim to be first in this market. Market size, adoption figures, user outcomes and partner interest in this submission are **unvalidated assumptions** until the pilot in [§7](#7-business-model-sdg-impact-and-limitations) is run with consenting participants. No user research has been completed yet.
+### Market context
+
+- Bangladesh Bank recorded **240.46 million registered MFS accounts** at the end of February 2025. The unit is accounts. [Bangladesh Bank Annual Report 2024–2025, §13.18](https://www.bb.org.bd/pub/annual/anreport/ar2024-2025.pdf#page=172)
+- The Bangladesh Bureau of Statistics reported **0.46% visual disability prevalence** under the categories used in its 2021 survey. [National Survey on Persons with Disabilities 2021](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/12064f90b1d448029517e36cb3711b2c.pdf#page=16)
+
+The intersection of visual disability and active MFS use is unmeasured here. A moderated pilot with consenting blind and low-vision participants is planned to assess the specific needs and alternatives in this target segment.
 
 ---
 
 ## 4. Round 1 scope — what actually runs today
 
-**The static guarantee.** Everything in this repository today is HTML, CSS, static assets and client-side scripted UI state. There is no server, no build step, no package manifest and **zero runtime dependencies**.
+**The static demo.** The frontend uses HTML, CSS, static assets and client-side scripted UI state. It runs without a build step or runtime package dependencies. The repository also contains documentation and local media-capture tooling.
 
 | Capability | Today (5 Dec 2026) | Planned (11–20 Dec 2026 build window) |
 | --- | --- | --- |
@@ -142,7 +132,7 @@ Mobile financial services reach a very large share of adults in Bangladesh. For 
 | Data persistence | ❌ None. No cookies, no `localStorage`, no analytics | Server-side, user-scoped |
 | **Authorization** | ✅ **Explicit on-screen approval, already enforced** | Same rule, enforced server-side as well |
 
-**Verified by the acceptance run in [§8](#8-quick-start-stack-and-hosting):** zero network requests, zero console errors, and no occurrence of `getUserMedia`, `AudioContext`, `speechSynthesis`, `fetch`, `XMLHttpRequest`, `localStorage` or `sessionStorage` anywhere in the source.
+**Runtime scope:** the demo uses local static assets and fictional data. It makes no external API calls and requests no microphone access.
 
 Per Rulebook §5.3, all functional backend logic, database schemas, API integrations and AI/ML implementations are banned before **11 December 2026, 12:00 PM**. This repository holds the Round 1 static frontend exemption only. Build-phase planning lives in Markdown and diagrams, never in executable code.
 
@@ -187,11 +177,8 @@ stateDiagram-v2
     Ready --> Listening: Start voice demo / text shortcut
     Ready --> BalanceView: Check balance
     BalanceView --> Ready: Back to start
-    Listening --> Choose: sample request parsed
+    Listening --> Verify: sample request ready
     Listening --> Ready: Stop / Esc
-    Choose --> Choose: reveal off — contacts stay hidden
-    Choose --> Verify: user picks a contact
-    Choose --> Ready: Stop / Cancel / Esc
     Verify --> Review: Verify recipient
     Verify --> Ready: Stop / Cancel / Esc
     Review --> Authorize: Continue to approval
@@ -206,7 +193,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Ready | *n/a* | *n/a* | no-op | new masked session |
 | Listening | *n/a* | clears, → Ready | cancels queued steps, → Ready | new masked session |
-| Choose | *n/a* | clears, → Ready | clears, → Ready | new masked session |
 | Verify | *n/a* | clears, → Ready | clears, → Ready | new masked session |
 | Review | *n/a* | clears, → Ready | clears, → Ready | new masked session |
 | Authorize | **gated**: needs verified + reviewed + reveal on | clears, → Ready | clears, → Ready | new masked session |
@@ -223,14 +209,14 @@ Every value belongs to exactly one of three tiers. The tier decides whether it a
 | Tier | Examples | How the mockup handles it |
 | --- | --- | --- |
 | 🟢 **Public status** | “Sample request received”, “Balance ready”, “A recipient needs your review” | Shown and announced freely. Carries no amount, name or account number. This is the **only** content that reaches `aria-live`. |
-| 🔵 **Opt-in private detail** | Sample balance, recipient name, account suffix, ৳505 total, history amounts | **Absent from the page text** until private reveal is switched on, and removed again the moment it is switched off. Never announced. |
+| 🔵 **Opt-in private detail** | Sample balance, recipient name, account suffix, ৳505 total, history amounts | **Absent from page text** until private reveal is enabled. Revealed details can be read using assistive technology and are removed when reveal is turned off. Live announcements use general status. |
 | 🔴 **Never requested** | PIN, OTP, password, real account number, biometrics | No field exists for these anywhere in the mockup, and none is planned for the browser client. |
 
 ![The Transaction Guardian panel in private mode: recipient Rahim Ahmed, account ••2418, amount ৳500, illustrative fee ৳5, and a total to send of ৳505, a note that no action has occurred, a Continue to approval button, the private reveal switch turned on, and three of the four Guardian checks ticked.](docs/media/review-private.png)
 
 <sub>**Text equivalent of the image above:** the Transaction Guardian panel, headed “Private reveal on · Details visible”, listing Recipient *Rahim Ahmed*, Account *••2418*, Amount *৳500*, Illustrative fee *৳5*, and **Total to send ৳505**, followed by “No action has occurred. Nothing has been sent.”, a **Continue to approval** button, and the Guardian checklist with *Request understood*, *Recipient verified by you* and *Amount and fee checked* ticked while *Explicit approval given* is still open. All values fictional.</sub>
 
-**Two things we are careful not to over-claim.** Private reveal is an on-screen demo control, not a security boundary. And the planned product's private audio playback is exactly that — planned. A web page cannot verify which audio device is connected or who is standing nearby, so we describe user-confirmed earphone output as an illustrated behaviour, never as a guarantee that only one person can hear.
+**Private reveal** gives the user control over the details shown on screen. User-confirmed earphone output remains part of the planned product. If the user reveals information, their surroundings and any active assistive technology can affect who sees or hears it.
 
 ---
 
@@ -250,8 +236,8 @@ A **B2B2C** model: the people who most need the companion never pay for it. Reve
 
 | When | Milestone |
 | --- | --- |
-| **Now (Round 1)** | This deployed static mockup, the pitch, and a documented plan. No backend code exists. |
-| **11–20 Dec 2026** | *If qualified:* React/Vite client, FastAPI service, SQLite, speech-to-text and intent parsing — all written inside the window, commits on **at least 8 of the 10 days**, each coding member pushing from their own GitHub account (Rulebook §5.2). |
+| **Now (Round 1)** | Static mockup, pitch and technical plan. |
+| **11 Dec 2026, 12:00 PM to 20 Dec 2026, 11:59 PM (Bangladesh time)** | *If qualified:* React/Vite client, FastAPI service, SQLite, speech-to-text and intent parsing. Record commits on **at least 8 of the 10 days**, with every coding member pushing from their own GitHub account (Rulebook §§5.1–5.3). |
 | **After the competition** | A small moderated pilot with consenting blind and low-vision participants, run with a disability-inclusion partner. |
 | **Later** | An approved MFS or banking partnership, under that provider's compliance review. **No provider has committed to anything today.** |
 | **Scale** | Reusable provider modules — a shared companion layer others adopt without rebuilding the guardian or the privacy model. |
@@ -261,7 +247,7 @@ A **B2B2C** model: the people who most need the companion never pay for it. Reve
 | Target | Mapping |
 | --- | --- |
 | **8.10** — expand access to banking and financial services for all | Mobile money is already widely used in Bangladesh. The gap we target is not availability but *independent* use: completing a transfer without handing the device to another person. |
-| **10.2** — empower and promote inclusion, irrespective of disability | Design decisions made with blind and low-vision users rather than retro-fitted: masked by default, explicit approval, keyboard parity with voice. |
+| **10.2** — empower and promote inclusion, irrespective of disability | The interface is designed around masked details, explicit approval and a keyboard-operable alternative to the scripted voice flow. |
 
 | Planned measure | How it would be assessed | Status |
 | --- | --- | --- |
@@ -269,7 +255,7 @@ A **B2B2C** model: the people who most need the companion never pay for it. Reve
 | Unassisted completion | Share completed with no sighted assistance, recorded by the facilitator | ⚠️ Not yet measured |
 | Recipient and amount accuracy | Approved request compared against the task card given to the participant | ⚠️ Not yet measured |
 | Ability to stop before approval | Share of participants who can abandon a flow on request, at any step | ⚠️ Not yet measured |
-| Safe handling of sensitive values | Audit that no amount or name appears in public announcements while reveal is off | ✅ Checked in this mockup |
+| Safe handling of sensitive values | Check that public announcements carry general status and that sample data stays hidden while reveal is off | UI verification item |
 
 ### Limitations we are not hiding
 
@@ -287,13 +273,10 @@ A **B2B2C** model: the people who most need the companion never pay for it. Reve
 ### Run it locally
 
 ```bash
-git clone <THIS REPOSITORY URL>
-cd drishti-pay
-python3 -m http.server 8000     # or: npx serve .
-# open http://localhost:8000
+python -m http.server 8000
 ```
 
-Opening `index.html` directly from the filesystem also works. There is nothing to install and nothing to build.
+Run the command from the folder containing `index.html`, then open `http://localhost:8000`. You can also open `index.html` directly in a browser.
 
 ### Stack and file map
 
@@ -312,25 +295,20 @@ drishti-pay/
 ├── assets/
 │   └── favicon.svg         # self-authored eye-and-waveform mark
 ├── docs/media/             # capture output used by this README
-│   ├── demo.gif            # 900 px, silent, ~12 s, Bangla interface
+│   ├── demo.gif            # silent capture of the scripted demo
 │   ├── demo-poster.png     # still frame of the completed flow
 │   ├── review-private.png  # Transaction Guardian in private mode
-│   └── shot-*.png          # hero (EN + BN), desk states, mobile and 320 px
+│   └── shot-*.png          # walkthrough, desktop, mobile and language examples
 ├── tools/
-│   └── capture.py          # capture-only; NOT part of the deployed site
+│   └── capture.py          # local documentation capture tooling
 ├── .nojekyll               # serve files beginning with _ on GitHub Pages
 ├── LICENSE                 # MIT
 └── README.md
 ```
 
-### Deploy on GitHub Pages
+### Static hosting
 
-1. Push this repository to a **public** GitHub repo created **on or after 25 November 2026** (Rulebook §5.3).
-2. **Settings → Pages → Build and deployment →** Source: **Deploy from a branch**, Branch: **`main`**, Folder: **`/ (root)`**, then **Save**.
-3. Wait for the green check, then open the published URL **in a logged-out browser or a private window** and confirm the demo runs.
-4. Paste that URL into [§1 Demo links](#1-demo-links) above.
-
-All paths are relative, so the site also works from a repository subpath (`https://<user>.github.io/<repo>/`). Netlify or Vercel static hosting works equally well — drag the folder in, or point it at the repo with **no build command** and the repository root as the publish directory.
+The site can be hosted on GitHub Pages or Vercel. Use the folder containing `index.html` as the project root. On Vercel, use the **Other** preset and an empty build command. Open the production site in a logged-out browser to verify access.
 
 ### Regenerate the demo media
 
@@ -342,89 +320,54 @@ python tools/capture.py          # writes docs/media/demo.gif + demo-poster.png
 Requires FFmpeg on `PATH`. Bangla glyphs render only if the capture machine has a Bengali font installed.
 
 <details>
-<summary><strong>Verification checklist — what was tested, and what was not</strong></summary>
+<summary><strong>Verification checklist</strong></summary>
 
-Run on the files in this repository with headless Chromium at 1440 × 950, 1366 × 900, 640 × 900, 390 × 844 and 320 × 720.
+- Start from a masked session, reveal the example details, then hide them again.
+- Verify the sample recipient, check **৳500 + ৳5 = ৳505**, and confirm once. The completed fixture should show **৳4,495**.
+- Try repeated approval, Cancel, Stop during listening, and Reset.
+- Switch between Bangla and English and test the text shortcut with a keyboard.
+- Confirm the GIF and screenshots match the deployed build and that their relative README paths resolve.
+- Check the public GitHub repository creation date against **25 November 2026**.
 
-**Passing (50 automated checks):**
-
-- Bangla is the default language; the EN switch changes `lang`, every label and the numerals
-- Masked state on fresh load; the demo console contains no name, account suffix or amount
-- The spoken request stays masked in the transcript until reveal is switched on
-- Two matching contacts are offered, distinguishable by name **and** account suffix
-- While reveal is off the contacts are not rendered at all, and an injected selection is refused
-- An explicit selection is required before the verify action appears
-- Either contact can be chosen; picking Rahim Khan carries ••9063 through the flow
-- Exact `৳500` / `৳5` / `৳505` figures and the `৳5,000 → ৳4,495` wallet fixture
-- Approve disabled until verified **and** reviewed **and** reveal on; re-disabled if reveal is switched off mid-flow
-- Switching reveal off mid-flow re-masks the whole transcript
-- Duplicate approval has no further effect
-- State-skipping (invoking approve programmatically from Ready) completes nothing
-- Cancel from the approval step; Stop during simulated listening cancels queued transitions
-- Stop after completion preserves the receipt; Reset restores a masked `৳5,000` session
-- Balance view masks by default, reveals, and re-masks without touching the transfer state
-- `aria-live` announcements contain no sensitive value
-- Language switch mid-flow keeps the current step and re-renders amounts in Bangla numerals
-- Keyboard activation (focus + <kbd>Enter</kbd>) advances the flow; <kbd>Esc</kbd> stops it
-- Walkthrough dialog opens and closes on <kbd>Esc</kbd>
-- Every interactive target is at least 44 × 44 CSS px
-- The persistent Stop control is hidden at rest and pinned while a flow is active on mobile
-- Zero console errors, zero page errors, **zero network requests**
-- No microphone, audio, speech, storage or network API appears in the source
-- No horizontal overflow at 320 px or at 200 % zoom (640 CSS px)
-- Reduced-motion flow still reaches every stage
-- Heading levels never skip; exactly one `<h1>`
-- Every relative README asset link resolves, with correct case
-
-**Not verified — stated plainly:**
-
-- **No real screen-reader pass.** NVDA, JAWS, VoiceOver and TalkBack have not been run against this build. ARIA roles, live-region wording and focus management were authored to spec and checked structurally, not with assistive technology.
-- **No testing with blind or low-vision users.** None has taken place.
-- **Bangla font availability on every device.** The site ships no font file and makes no font request, so Bangla depends on a Bengali face being installed. That is standard on Android, iOS and Windows and rendered correctly in our captures, but it has not been checked on older or stripped-down devices.
-- **Browser matrix.** Tested in headless Chromium only. Not verified in Safari, Firefox or on physical devices.
-- **Colour-contrast ratios** were designed against WCAG AA and visually reviewed, but not measured with an automated contrast auditor.
+**Further validation:** screen-reader tests, physical mobile-device checks and usability sessions with blind and low-vision participants.
 
 </details>
 
 ### Team
 
-**Team Bela Biscuit.** Individual member names, universities and GitHub accounts are deliberately omitted here rather than guessed; add them before submission, and ensure every coding member pushes from their own account during the build window (Rulebook §5.2).
+**Team Bela Biscuit** · Aethermind 2026 National Innovation Challenge
 
 License: [MIT](LICENSE) — per Rulebook §7.1, which requires an open-source license such as MIT or Apache 2.0. The team retains 100 % ownership of the product and code.
 
 ---
 
-## 9. Submission links and AI / API / third-party disclosure
+## 9. AI, API and third-party disclosure
 
-### The four required public links (Rulebook §3.2)
+**The project idea, product decisions and demo direction come from Team Bela Biscuit. Claude assisted with implementation and documentation under the team’s direction.**
 
-| # | Requirement | Status |
-| --- | --- | --- |
-| 1 | Google Drive pitch deck / Lean Canvas PDF, ≤7 pages, “Anyone with the link can view” | ⚠️ **Not yet available** — add to [§1](#1-demo-links) |
-| 2 | YouTube pitch video, public or unlisted, ≤3 minutes | ⚠️ **Not yet available** — add to [§1](#1-demo-links) |
-| 3 | Public GitHub repository created on or after 25 Nov 2026 | ✅ This repository — **confirm the creation date before submitting** |
-| 4 | Publicly accessible deployed frontend mockup | ⚠️ **Not yet deployed** — see [§8](#8-quick-start-stack-and-hosting) |
-
-### AI, API and third-party disclosure (Rulebook §7.2)
+Rulebook §7.2 disclosure:
 
 | Item | Used for | Version / provenance | License |
 | --- | --- | --- | --- |
-| **Claude (Anthropic)** | AI assistance in writing the Round 1 frontend code (`index.html`, `styles.css`, `app.js`), this README, and the capture tooling | Claude Opus 5, accessed December 2026 | Vendor terms; generated code is MIT-licensed here |
-| **Playwright** (Python) | Capture-only: driving headless Chromium for screenshots and GIF frames | Installed from PyPI at capture time | Apache-2.0 |
+| **Claude (Anthropic)** | Assisted with drafting and refining the Round 1 frontend, documentation and capture tooling | Used under the team’s direction | Repository code is MIT-licensed |
+| **ChatGPT (OpenAI)** | Assisted with the project brief, UI reference concepts and README editing | Preparation and documentation | — |
+| **Playwright and Chromium** | Capture-only: screenshots and GIF frames from the mockup | Local documentation capture | Playwright: Apache-2.0; Chromium: bundled open-source licenses |
 | **FFmpeg** | Capture-only: GIF palette generation and encoding | System binary at capture time | LGPL/GPL (as distributed) |
 | **Runtime dependencies** | — | **None.** No framework, library, CDN, font file or remote asset is loaded by the deployed site | — |
-| **Outside APIs** | — | **None.** The deployed site makes zero network requests | — |
+| **Outside APIs** | — | The static demo makes no external API calls | — |
 | **Speech / LLM / TTS services** | — | **None used.** Listed in [§5](#5-planned-architecture-and-the-model-authority-boundary) as *proposed* build-phase components only; no provider has been selected or integrated | — |
-| **Images and video** | — | **No AI-generated images or video are used.** All graphics are self-authored SVG/CSS; all media in `docs/media/` are direct captures of this mockup | MIT (this repo) |
+| **Repository media** | Shows the scripted frontend | `docs/media/` contains GIF and screenshot captures of the mockup with fictional data | MIT (this repo) |
 | **Analytics / tracking / cookies** | — | **None.** No cookies, no `localStorage`, no telemetry | — |
 
-> **On the pitch video.** The pitch video describes a React/Vite prototype backed by SQLite, and earphone-based private audio. Both are **planned build-phase architecture**, not shipped behaviour. If the video is still editable, one corrective line is worth adding: *“Our planned build-phase stack uses React and Vite, FastAPI, and SQLite. Today's Round 1 submission is a static frontend simulation.”* Any filmed product walkthrough should carry a visible **Simulated demo** label.
+> **Pitch architecture.** React/Vite, FastAPI, SQLite, speech recognition and private audio describe the proposed build-phase system. The submitted Round 1 demo runs as a static frontend.
+
+<!-- If AI tools were used for the pitch audio, images or video, disclose their actual names and roles here. Fully AI-generated images or videos require a visible label or watermark under Rulebook §7.2. -->
 
 <details>
 <summary><strong>Questions a reviewer might ask</strong></summary>
 
 **Is there any hidden backend or AI code in this repository?**
-No. The repository is three source files plus static assets and a capture-only script. There is no package manifest, no server entry point, no environment file, no API key, no database file or schema, and no dormant branch holding implementation. The acceptance run confirms zero network requests at runtime.
+The Round 1 demo runs on static frontend files and scripted UI fixtures. Its capture tooling generates documentation media locally.
 
 **Why is the approve button disabled when I first open the demo?**
 By design. Approval requires three independent preconditions: the recipient has been verified, the review screen has been reached, and private reveal is on — so no one can approve a transfer whose details they have not been shown.
@@ -433,7 +376,7 @@ By design. Approval requires three independent preconditions: the recipient has 
 Because an announcement is audible to whoever is nearby. The live region carries only public status wording; amounts and names reach the page — and therefore assistive technology — only after a deliberate reveal.
 
 **Why does the demo claim no audio when the product is a voice companion?**
-Round 1 permits a static frontend only. Rather than simulate audio in a way that could be mistaken for working speech, the mockup is silent and labels voice behaviour as illustrated. Speech-to-text and private playback are build-phase work.
+The Round 1 voice experience uses a silent scripted flow. Speech-to-text and private playback are planned for the build phase.
 
 **What happens if I click Approve twice?**
 Nothing further. The completion transition applies once; the demo wallet stays at ৳4,495.
@@ -462,7 +405,7 @@ None of the above exists in this repository today, and none may be written befor
 ### References
 
 - Aethermind 2026 Official Rulebook — §3.2 (required public links), §3.3 (3-minute video plan), §3.4 (Round 1 rubric: 30 % problem/solution, 25 % market/audience, 20 % business/scalability, 15 % technical feasibility & frontend mockup, 10 % SDG), §5.2 (commit rules), §5.3 (repo creation date, static-mockup exemption, pre-built code ban), §7.1 (open-source license and ownership), §7.2 (AI and third-party tool disclosure).
-- UN Sustainable Development Goals — Target 8.10 and Target 10.2.
+- UN Sustainable Development Goals — [Target 8.10](https://sdgs.un.org/goals/goal8) and [Target 10.2](https://sdgs.un.org/goals/goal10).
 
 <div align="center">
 

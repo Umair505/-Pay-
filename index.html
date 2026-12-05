@@ -120,14 +120,6 @@
     </div>
   </div>
 
-  <div class="shell hero-facts">
-    <dl class="fact-strip">
-      <div><dt data-i18n="hero.f1">Category</dt><dd data-i18n="hero.f1v">2.4 — Microfinance &amp; Financial Inclusion</dd></div>
-      <div><dt data-i18n="hero.f2">SDG targets</dt><dd>8.10 · 10.2</dd></div>
-      <div><dt data-i18n="hero.f3">Round 1 build</dt><dd data-i18n="hero.f3v">HTML, CSS and vanilla JS — zero dependencies</dd></div>
-      <div><dt data-i18n="hero.f4">Backend</dt><dd data-i18n="hero.f4v">None until 11 Dec 2026, 12:00 PM BST</dd></div>
-    </dl>
-  </div>
 </section>
 
 <!-- ============================ DEMO · CONVERSATION DESK ============================ -->
@@ -236,7 +228,6 @@
 <section id="problem" class="section band" aria-labelledby="problem-h">
   <div class="shell">
     <div class="section-head">
-      <p class="section-kicker" data-i18n="prob.kicker">Problem &amp; audience · 30% + 25% of Round 1</p>
       <h2 id="problem-h" data-i18n="prob.h">Why a voice companion, and why in Bangladesh</h2>
       <p class="section-lede" data-i18n="prob.lede">Mobile financial services reach a very large share of adults in Bangladesh. For people who are blind or have low vision, some of those flows still depend on small controls, crowded menus and details that are hard to read — or on handing the phone to someone else.</p>
     </div>
@@ -288,9 +279,7 @@
 <section id="how" class="section" aria-labelledby="how-h">
   <div class="shell">
     <div class="section-head">
-      <p class="section-kicker" data-i18n="how.kicker">Technical feasibility · 15% of Round 1</p>
       <h2 id="how-h" data-i18n="how.h">Speak → Understand → Assist → Confirm</h2>
-      <p class="section-lede" data-i18n="how.lede">The mental model users hold, and the architecture proposed for the build phase. <strong>Everything on this page today is static.</strong> No backend, database, API or AI code is in this repository before 11 December 2026, 12:00 PM Bangladesh time.</p>
     </div>
 
     <ol class="mental-model">
@@ -339,21 +328,7 @@
       </div>
     </figure>
 
-    <div class="scope-table-wrap">
-      <h3 class="compare-h" data-i18n="how.scopeH">Round 1 scope — what runs today</h3>
-      <table class="data-table">
-        <caption class="sr-only">Round 1 scope compared with planned build-phase work</caption>
-        <thead><tr><th scope="col" data-i18n="how.c1">Capability</th><th scope="col" data-i18n="how.c2">Today (5 Dec 2026)</th><th scope="col" data-i18n="how.c3">Planned (11–20 Dec 2026)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-i18n="how.r1">Voice input</th><td class="no" data-i18n="how.r1a">Scripted button. No microphone access requested.</td><td data-i18n="how.r1b">Speech-to-text with Bangla support.</td></tr>
-          <tr><th scope="row" data-i18n="how.r2">Intent understanding</th><td class="no" data-i18n="how.r2a">Fixed strings in the page script.</td><td data-i18n="how.r2b">LLM producing a structured intent object only.</td></tr>
-          <tr><th scope="row" data-i18n="how.r3">Backend / database</th><td class="no" data-i18n="how.r3a">None. No server, no API call, no storage.</td><td data-i18n="how.r3b">FastAPI service with SQLite, written in the build window.</td></tr>
-          <tr><th scope="row" data-i18n="how.r4">Money movement</th><td class="no" data-i18n="how.r4a">Fictional numbers held in page memory.</td><td data-i18n="how.r4b">Simulated MFS wallet; real integration only with an approved partner.</td></tr>
-          <tr><th scope="row" data-i18n="how.r5">Audio output</th><td class="no" data-i18n="how.r5a">None. The page is silent.</td><td data-i18n="how.r5b">User-confirmed private output, illustrated behaviour.</td></tr>
-          <tr><th scope="row" data-i18n="how.r6">Authorization</th><td class="yes" data-i18n="how.r6a">Explicit on-screen approval, already enforced.</td><td data-i18n="how.r6b">Same rule, enforced server-side as well.</td></tr>
-        </tbody>
-      </table>
-    </div>
+    
   </div>
 </section>
 
@@ -389,92 +364,8 @@
   </div>
 </section>
 
-<!-- ============================ IMPACT ============================ -->
-<section id="impact" class="section" aria-labelledby="impact-h">
-  <div class="shell">
-    <div class="section-head">
-      <p class="section-kicker" data-i18n="sdg.kicker">UN SDG alignment · 10% of Round 1</p>
-      <h2 id="impact-h" data-i18n="sdg.h">Targets 8.10 and 10.2</h2>
-      <p class="section-lede" data-i18n="sdg.lede">Each target is paired with a measure we intend to collect in the pilot. None of these is an achieved result.</p>
-    </div>
 
-    <div class="grid-2">
-      <article class="card sdg-card sdg-8">
-        <p class="sdg-tag">SDG 8.10</p>
-        <h3 data-i18n="sdg.h8">Expand access to banking and financial services for all</h3>
-        <p data-i18n="sdg.b8">Mobile money is already widely used in Bangladesh. The gap we target is not availability but <em>independent</em> use: completing a transfer without handing the device to another person.</p>
-      </article>
-      <article class="card sdg-card sdg-10">
-        <p class="sdg-tag">SDG 10.2</p>
-        <h3 data-i18n="sdg.h10">Empower and promote inclusion, irrespective of disability</h3>
-        <p data-i18n="sdg.b10">Design decisions are made with blind and low-vision users rather than retro-fitted: masked by default, explicit approval, keyboard parity with voice.</p>
-      </article>
-    </div>
 
-    <table class="data-table">
-      <caption class="sr-only">Planned pilot measures</caption>
-      <thead><tr><th scope="col" data-i18n="sdg.c1">Planned measure</th><th scope="col" data-i18n="sdg.c2">How it would be assessed</th><th scope="col" data-i18n="sdg.c3">Status</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-i18n="sdg.m1">Task completion rate</th><td data-i18n="sdg.m1a">Share of attempted sample transfers reaching the completion screen in a moderated session.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
-        <tr><th scope="row" data-i18n="sdg.m2">Unassisted completion</th><td data-i18n="sdg.m2a">Share completed with no sighted assistance, recorded by the facilitator.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
-        <tr><th scope="row" data-i18n="sdg.m3">Recipient and amount accuracy</th><td data-i18n="sdg.m3a">Approved request compared against the task card given to the participant.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
-        <tr><th scope="row" data-i18n="sdg.m4">Ability to stop before approval</th><td data-i18n="sdg.m4a">Share of participants who can abandon a flow on request, at any step.</td><td class="pending" data-i18n="sdg.pending">Not yet measured</td></tr>
-        <tr><th scope="row" data-i18n="sdg.m5">Safe handling of sensitive values</th><td data-i18n="sdg.m5a">Audit that no amount or name appears in public announcements while reveal is off.</td><td class="partial" data-i18n="sdg.partial">Checked in this mockup</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ============================ ROADMAP / BUSINESS ============================ -->
-<section id="roadmap" class="section band" aria-labelledby="roadmap-h">
-  <div class="shell">
-    <div class="section-head">
-      <p class="section-kicker" data-i18n="rm.kicker">Business model &amp; scalability · 20% of Round 1</p>
-      <h2 id="roadmap-h" data-i18n="rm.h">Free for the user, funded by institutions</h2>
-      <p class="section-lede" data-i18n="rm.lede">A B2B2C model: the people who most need the companion never pay for it. Revenue comes from the institutions whose accessibility obligations it helps meet.</p>
-    </div>
-
-    <div class="grid-3">
-      <article class="card rev">
-        <h3 data-i18n="rm.r1h">Accessibility pilots</h3>
-        <p class="rev-fig" data-i18n="rm.r1f">৳25,000–৳50,000</p>
-        <p class="rev-note" data-i18n="rm.illus">Illustrative assumption from the team brief. Not a quoted or contracted price.</p>
-        <p data-i18n="rm.r1b">A scoped pilot with a disability-inclusion organisation or an MFS provider, run with consenting participants.</p>
-      </article>
-      <article class="card rev">
-        <h3 data-i18n="rm.r2h">Institutional subscription</h3>
-        <p class="rev-fig" data-i18n="rm.r2f">৳15,000–৳30,000/month</p>
-        <p class="rev-note" data-i18n="rm.illus">Illustrative assumption from the team brief. Not a quoted or contracted price.</p>
-        <p data-i18n="rm.r2b">Ongoing access for a partner's customers, with support and updates.</p>
-      </article>
-      <article class="card rev">
-        <h3 data-i18n="rm.r3h">Integration &amp; audit work</h3>
-        <p class="rev-fig" data-i18n="rm.r3f">Project-based</p>
-        <p class="rev-note" data-i18n="rm.illus2">No figure assumed. Scope would be set per partner.</p>
-        <p data-i18n="rm.r3b">Provider-specific integration modules and accessibility audits of existing flows.</p>
-      </article>
-    </div>
-
-    <ol class="timeline">
-      <li><span class="tl-when" data-i18n="rm.t1w">Now · Round 1</span><h3 data-i18n="rm.t1h">Static mockup &amp; validation plan</h3><p data-i18n="rm.t1b">This deployed frontend, the pitch and the documented plan. No backend code exists yet.</p></li>
-      <li><span class="tl-when" data-i18n="rm.t2w">11–20 Dec 2026</span><h3 data-i18n="rm.t2h">Build phase</h3><p data-i18n="rm.t2b">If qualified: React/Vite client, FastAPI service, SQLite, speech-to-text and intent parsing — all written inside the window, committed on at least 8 of the 10 days, from each coding member's own account.</p></li>
-      <li><span class="tl-when" data-i18n="rm.t3w">Post-competition</span><h3 data-i18n="rm.t3h">Small moderated pilot</h3><p data-i18n="rm.t3b">A handful of consenting blind and low-vision participants, with a disability-inclusion partner, measuring the indicators above.</p></li>
-      <li><span class="tl-when" data-i18n="rm.t4w">Later</span><h3 data-i18n="rm.t4h">Approved provider partnership</h3><p data-i18n="rm.t4b">Only with an authorised MFS or banking partner, under their compliance review. No provider has committed to anything today.</p></li>
-      <li><span class="tl-when" data-i18n="rm.t5w">Scale</span><h3 data-i18n="rm.t5h">Reusable provider modules</h3><p data-i18n="rm.t5b">A shared companion layer that additional providers can adopt without rebuilding the guardian or the privacy model.</p></li>
-    </ol>
-
-    <div class="limits">
-      <h3 data-i18n="rm.limH">Known limitations we are not hiding</h3>
-      <ul>
-        <li data-i18n="rm.lim1">No user research has been completed yet; every usability claim here is a design intention.</li>
-        <li data-i18n="rm.lim2">Bangla speech recognition quality across dialects is unproven for this use case.</li>
-        <li data-i18n="rm.lim3">No MFS provider has reviewed, approved or agreed to integrate with this project.</li>
-        <li data-i18n="rm.lim4">Market size, revenue figures and outcome data in this submission are unvalidated assumptions.</li>
-        <li data-i18n="rm.lim5">A browser cannot guarantee that audio output is private, so that remains a planned behaviour.</li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <!-- ============================ FOOTER ============================ -->
 <footer class="site-footer" id="team">
