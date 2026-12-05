@@ -29,7 +29,7 @@ No backend, no database, no API integration, no AI/ML implementation, no microph
 | [6. Privacy handling](#6-privacy-handling) | Three-tier matrix |
 | [7. Business, SDG and limitations](#7-business-model-sdg-impact-and-limitations) | Revenue, roadmap, measures |
 | [8. Quick start, stack and hosting](#8-quick-start-stack-and-hosting) | Run it locally, deploy it |
-| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) | Rulebook §7.2 |
+| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) |  |
 
 ### Design and language
 
@@ -361,30 +361,7 @@ Rulebook §7.2 disclosure:
 
 > **Pitch architecture.** React/Vite, FastAPI, SQLite, speech recognition and private audio describe the proposed build-phase system. The submitted Round 1 demo runs as a static frontend.
 
-<!-- If AI tools were used for the pitch audio, images or video, disclose their actual names and roles here. Fully AI-generated images or videos require a visible label or watermark under Rulebook §7.2. -->
-
-<details>
-<summary><strong>Questions a reviewer might ask</strong></summary>
-
-**Is there any hidden backend or AI code in this repository?**
-The Round 1 demo runs on static frontend files and scripted UI fixtures. Its capture tooling generates documentation media locally.
-
-**Why is the approve button disabled when I first open the demo?**
-By design. Approval requires three independent preconditions: the recipient has been verified, the review screen has been reached, and private reveal is on — so no one can approve a transfer whose details they have not been shown.
-
-**Why not just announce the balance to a screen reader?**
-Because an announcement is audible to whoever is nearby. The live region carries only public status wording; amounts and names reach the page — and therefore assistive technology — only after a deliberate reveal.
-
-**Why does the demo claim no audio when the product is a voice companion?**
-The Round 1 voice experience uses a silent scripted flow. Speech-to-text and private playback are planned for the build phase.
-
-**What happens if I click Approve twice?**
-Nothing further. The completion transition applies once; the demo wallet stays at ৳4,495.
-
-**Is the ৳5 fee a real bKash/Nagad fee?**
-No. It is an illustrative fee carried through from the project brief, chosen to make the fee-plus-total arithmetic visible. No provider's real pricing is represented.
-
-</details>
+<!-- If AI tools were used for the pitch audio, images or video, disclose their actual names and roles here. Fully AI-generated images or videos require a visible label or watermark under Rulebook §7.2. --
 
 <details>
 <summary><strong>Planned technical stack (build phase only — not in this repository)</strong></summary>
@@ -402,10 +379,7 @@ None of the above exists in this repository today, and none may be written befor
 
 </details>
 
-### References
 
-- Aethermind 2026 Official Rulebook — §3.2 (required public links), §3.3 (3-minute video plan), §3.4 (Round 1 rubric: 30 % problem/solution, 25 % market/audience, 20 % business/scalability, 15 % technical feasibility & frontend mockup, 10 % SDG), §5.2 (commit rules), §5.3 (repo creation date, static-mockup exemption, pre-built code ban), §7.1 (open-source license and ownership), §7.2 (AI and third-party tool disclosure).
-- UN Sustainable Development Goals — [Target 8.10](https://sdgs.un.org/goals/goal8) and [Target 10.2](https://sdgs.un.org/goals/goal10).
 
 <div align="center">
 
