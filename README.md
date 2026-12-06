@@ -378,7 +378,7 @@ AI tools supported different stages of project development and content creation.
 | GPT (ChatGPT)      | Frontend development assistance, UI concepts, project brief and README editing |
 | Claude (Anthropic) | Frontend development assistance, documentation and capture tooling             |
 
-The team used these tools for development, content preparation and presentation. The deployed Round 1 demo runs entirely as a static frontend. Rulebook §7.2 requires a visible label or watermark on fully AI-generated images or videos.
+Our team used these tools for development, content preparation and presentation. The deployed Round 1 demo runs entirely as a static frontend. Rulebook §7.2 requires a visible label or watermark on fully AI-generated images or videos.
 
 ---
 
