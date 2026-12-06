@@ -12,6 +12,376 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<!-- Responsive refinements: keeps the existing desktop design and improves tablet/mobile layouts. -->
+<style id="responsive-layout-fixes">
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; }
+  html { overflow-x: hidden; overflow-x: clip; scroll-padding-top: 88px; }
+  body { min-width: 320px; overflow-x: hidden; overflow-x: clip; }
+  img, svg, video, canvas, iframe { max-width: 100%; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { touch-action: manipulation; }
+  :where(p, h1, h2, h3, li, td, th, a, span) { overflow-wrap: break-word; }
+
+  /* Tablet and smaller laptop widths */
+  @media (max-width: 1024px) {
+    .desk {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      width: 100%;
+      gap: 18px !important;
+    }
+    .desk-rail, .desk-main, .desk-guard {
+      grid-column: 1 / -1 !important;
+      width: 100%;
+      min-width: 0 !important;
+    }
+    .desk-main, .desk-guard { min-height: 0; }
+    .desk-rail { padding: 16px !important; }
+    .rail {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .rail-step {
+      min-width: 0;
+      justify-content: center;
+      text-align: center;
+    }
+    .rail-name { min-width: 0; font-size: 12px; line-height: 1.3; }
+    .hero-inner { gap: 28px !important; }
+    .footer-grid { gap: 24px !important; }
+  }
+
+  /* Phones and compact tablets */
+  @media (max-width: 760px) {
+    .shell {
+      width: calc(100% - 36px) !important;
+      max-width: 100% !important;
+      margin-inline: auto !important;
+    }
+
+    .site-header .header-inner {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      align-items: center !important;
+      gap: 12px 14px !important;
+      padding-block: 12px !important;
+    }
+    .brand { min-width: 0; }
+    .brand-mark { flex: 0 0 auto; }
+    .brand-text { min-width: 0; }
+    .brand-name { line-height: 1.1; }
+    .header-tools {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      min-width: 0;
+    }
+    .lang-switch, .icon-btn { max-width: 100%; }
+    .icon-btn { min-height: 40px; padding: 8px 11px !important; }
+    .site-nav {
+      grid-column: 1 / -1 !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 7px !important;
+      width: 100%;
+      min-width: 0;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 11px !important;
+      font-size: 13px;
+      line-height: 1.2;
+      white-space: normal;
+    }
+    .sim-strip {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 5px 9px !important;
+      padding: 10px 16px !important;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .hero { overflow: hidden; }
+    .hero-inner {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 26px !important;
+      padding-block: 42px !important;
+    }
+    .hero-copy, .hero-visual { width: 100%; min-width: 0; }
+    .hero-title {
+      font-size: clamp(2.35rem, 8.5vw, 4rem) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.035em;
+    }
+    .hero-tagline, .hero-lede { max-width: 100%; }
+    .hero-cta {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+    }
+    .hero-cta .btn { min-height: 48px; }
+    .trust-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px 16px !important;
+      padding-left: 0;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+      min-width: 0;
+      margin-inline: auto;
+      overflow: hidden;
+    }
+    .hero-visual .phone {
+      width: min(100%, 330px) !important;
+      max-width: 100% !important;
+      margin-inline: auto;
+    }
+    .hero-visual .arch, .hero-visual .arch-ring { max-width: 100%; }
+
+    .section { padding-block: 54px !important; }
+    .section-head { margin-bottom: 26px !important; }
+    .section-head h2, .section-head > h2 {
+      font-size: clamp(1.65rem, 5.6vw, 2.35rem) !important;
+      line-height: 1.2 !important;
+    }
+    .section-lede { max-width: 100%; font-size: 15px; line-height: 1.65; }
+
+    .desk {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+    }
+    .desk-rail, .desk-main, .desk-guard {
+      grid-column: 1 !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100%;
+    }
+    .desk-rail, .desk-main, .desk-guard,
+    .card, .pain, .cmp-col, .guard-body {
+      min-width: 0;
+    }
+    .rail {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    .rail-step {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 6px !important;
+      min-width: 0;
+      padding: 5px 2px;
+    }
+    .rail-dot { flex: 0 0 auto; }
+    .rail-name {
+      display: block;
+      font-size: 11px !important;
+      line-height: 1.25 !important;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .rail-foot { display: flex; flex-wrap: wrap; gap: 10px; }
+    .rail-foot .btn { flex: 1 1 120px; }
+
+    .desk-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+    }
+    .desk-head > div { min-width: 0; flex: 1 1 160px; }
+    .thread {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+    }
+    .thread > *, .guard-body > *, .hist-list > * { min-width: 0; max-width: 100%; }
+    .composer {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 9px !important;
+      min-width: 0;
+    }
+    .composer-text { flex: 1 1 130px; min-width: 0; }
+    .composer-state { flex: 0 0 auto; }
+    .desk-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 9px !important;
+    }
+    .desk-actions .btn { width: 100%; min-width: 0; min-height: 46px; white-space: normal; }
+    .desk-note, .card-foot { line-height: 1.6; }
+    .guard-top { display: flex; flex-wrap: wrap; }
+    .guard-top .chip { max-width: 100%; white-space: normal; }
+    .toggle-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+    .toggle-copy { flex: 1 1 190px; min-width: 0; }
+    .switch { flex: 0 0 auto; }
+    .guard-list { padding-left: 0; }
+    .history-card { min-width: 0; }
+
+    .grid-3, .grid-2, .pv-notes, .compare-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .compare { min-width: 0; }
+    .compare-grid { gap: 14px !important; }
+    .mental-model {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      padding-left: 0;
+    }
+    .mental-model > li { min-width: 0; }
+    .arch-fig { width: 100%; min-width: 0; }
+    .arch-flow { width: 100%; min-width: 0; padding: 14px !important; }
+    .arch-lane { min-width: 0; width: 100%; }
+    .lane-nodes {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 9px !important;
+      min-width: 0;
+    }
+    .node {
+      flex: 1 1 145px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .arrow { flex: 0 0 auto; }
+    .gate-label { max-width: 100%; text-align: center; line-height: 1.5; }
+
+    .tier-table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto !important;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+    }
+    .tier-table {
+      width: 100% !important;
+      min-width: 620px;
+      border-collapse: separate;
+    }
+    .tier-table th, .tier-table td { overflow-wrap: break-word; }
+
+    .footer-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 22px !important;
+    }
+    .footer-grid > * { grid-column: 1 !important; min-width: 0; }
+    .foot-base { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+
+    .modal { padding: 14px !important; }
+    .modal-card {
+      width: 100% !important;
+      max-width: 560px !important;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      margin: auto;
+    }
+    .modal-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+    .modal-actions .btn { flex: 1 1 90px; min-height: 44px; }
+    .stop-dock {
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    .stop-dock .btn { min-height: 48px; }
+  }
+
+  /* Narrow phones */
+  @media (max-width: 480px) {
+    .shell { width: calc(100% - 28px) !important; }
+    .site-header .header-inner {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 10px !important;
+    }
+    .brand { justify-self: start; }
+    .header-tools {
+      grid-column: 1 !important;
+      justify-content: space-between !important;
+      width: 100%;
+    }
+    .site-nav {
+      grid-column: 1 !important;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    .site-nav a {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 7px !important;
+      font-size: 12px !important;
+      text-align: center;
+    }
+    .header-tools .icon-btn { min-height: 38px; }
+    .header-tools .btn-label { font-size: 11px; }
+    .sim-strip { font-size: 11px; }
+
+    .hero-inner { padding-block: 34px !important; gap: 20px !important; }
+    .hero-title { font-size: clamp(2.05rem, 10vw, 2.8rem) !important; }
+    .hero-cta { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; }
+    .hero-cta .btn { width: 100%; justify-content: center; }
+    .trust-row { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important; }
+
+    .section { padding-block: 44px !important; }
+    .section-head h2, .section-head > h2 { font-size: 1.65rem !important; }
+    .desk { gap: 12px !important; }
+    .desk-rail, .desk-main, .desk-guard { padding: 14px !important; }
+    .rail { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .rail-step { padding: 5px 2px; }
+    .rail-name { font-size: 10px !important; }
+    .desk-actions { grid-template-columns: minmax(0, 1fr) !important; }
+    .desk-actions .btn { width: 100%; }
+    .mental-model { grid-template-columns: minmax(0, 1fr) !important; }
+    .lane-nodes { flex-direction: column !important; align-items: stretch !important; }
+    .node { width: 100%; flex: 1 1 auto; }
+    .lane-nodes .arrow { align-self: center; transform: rotate(90deg); }
+    .arch-flow { padding: 11px !important; }
+    .lane-label, .lane-note, .gate-label { overflow-wrap: anywhere; }
+    .tier-table { font-size: 13px; }
+    .modal { padding: 10px !important; }
+    .modal-card { max-height: calc(100dvh - 20px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -341,7 +711,8 @@
       <p class="section-lede" data-i18n="pv.lede">The demo treats every value as belonging to one of three tiers. The tier decides whether it appears on screen, whether a screen reader announces it, and whether it is ever requested at all.</p>
     </div>
 
-    <table class="data-table tier-table">
+    <div class="tier-table-scroll" role="region" aria-label="Privacy tiers table" tabindex="0">
+<table class="data-table tier-table">
       <caption class="sr-only">Privacy handling by information tier</caption>
       <thead><tr><th scope="col" data-i18n="pv.c1">Tier</th><th scope="col" data-i18n="pv.c2">Examples</th><th scope="col" data-i18n="pv.c3">How the demo handles it</th></tr></thead>
       <tbody>
@@ -350,6 +721,7 @@
         <tr><th scope="row"><span class="tier t-never" data-i18n="pv.t3">Never requested</span></th><td data-i18n="pv.t3a">PIN, OTP, password, real account number, biometrics</td><td data-i18n="pv.t3b">No field exists for these anywhere in the mockup, and none is planned for the browser client.</td></tr>
       </tbody>
     </table>
+    </div>
 
     <div class="grid-2 pv-notes">
       <div class="card">
