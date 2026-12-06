@@ -20,18 +20,18 @@ No backend, no database, no API integration, no AI/ML implementation, no microph
 
 ## 1. Table of contents
 
-| Section | |
-| --- | --- |
-| [2. The transfer, end to end](#2-the-transfer-end-to-end) | Demo GIF + text walkthrough |
-| [3. The problem and who we build for](#3-the-problem-and-who-we-build-for) | Bangladesh context, audience, pillars |
-| [4. Round 1 scope](#4-round-1-scope--what-actually-runs-today) | What runs today vs. what is planned |
-| [5. Planned architecture](#5-planned-architecture-and-the-model-authority-boundary) | Flow + state diagrams |
-| [6. Privacy handling](#6-privacy-handling) | Three-tier matrix |
-| [7. Business, SDG and limitations](#7-business-model-sdg-impact-and-limitations) | Revenue, roadmap, measures |
-| [8. Quick start, stack and hosting](#8-quick-start-stack-and-hosting) | Run it locally, deploy it |
-| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) | Runtime and third-party tools |
-| [10. AI-Assisted Development Tools](#10-ai-assisted-development-tools) | Frontend, pitch deck and video credits |
-| [11. Future Development](#11-future-development) | Planned accessibility and financial-service features |
+| Section                                                                             |                                                      |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| [2. The transfer, end to end](#2-the-transfer-end-to-end)                           | Demo GIF + text walkthrough                          |
+| [3. The problem and who we build for](#3-the-problem-and-who-we-build-for)          | Bangladesh context, audience, pillars                |
+| [4. Round 1 scope](#4-round-1-scope--what-actually-runs-today)                      | What runs today vs. what is planned                  |
+| [5. Planned architecture](#5-planned-architecture-and-the-model-authority-boundary) | Flow + state diagrams                                |
+| [6. Privacy handling](#6-privacy-handling)                                          | Three-tier matrix                                    |
+| [7. Business, SDG and limitations](#7-business-model-sdg-impact-and-limitations)    | Revenue, roadmap, measures                           |
+| [8. Quick start, stack and hosting](#8-quick-start-stack-and-hosting)               | Run it locally, deploy it                            |
+| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure)       | Runtime and third-party tools                        |
+| [10. AI-Assisted Development Tools](#10-ai-assisted-development-tools)              | Frontend, pitch deck and video credits               |
+| [11. Future Development](#11-future-development)                                    | Planned accessibility and financial-service features |
 
 ### Design and language
 
@@ -49,24 +49,24 @@ Use the language control to switch between Bangla and English. Sample amounts ap
 
 **The same walkthrough in text**, for anyone who cannot see the animation:
 
-| # | Stage | What the user does | What the screen says publicly | What stays hidden |
-| --- | --- | --- | --- | --- |
-| 1 | **Listen** | Presses **Start voice demo** (or the text shortcut) | “Sample request received.” | The words of the request itself |
-| 2 | **Verify recipient** | Reveals the fictional contact and checks it before pressing **Verify recipient** | “A recipient needs your review.” | Name and account suffix, until reveal |
-| 3 | **Review** | Reads the receipt, presses **Continue to approval** | “Review the transfer before approving.” | ৳500 amount, ৳5 fee, ৳505 total |
-| 4 | **Authorize** | Presses **Approve demo transfer** — or **Cancel** | “Approval step. Nothing has been sent.” | The total, until reveal |
-| 5 | **Complete** | Reads the static receipt | “Simulated transfer complete.” | Reference and new balance, until reveal |
+| #   | Stage                | What the user does                                                               | What the screen says publicly           | What stays hidden                       |
+| --- | -------------------- | -------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| 1   | **Listen**           | Presses **Start voice demo** (or the text shortcut)                              | “Sample request received.”              | The words of the request itself         |
+| 2   | **Verify recipient** | Reveals the fictional contact and checks it before pressing **Verify recipient** | “A recipient needs your review.”        | Name and account suffix, until reveal   |
+| 3   | **Review**           | Reads the receipt, presses **Continue to approval**                              | “Review the transfer before approving.” | ৳500 amount, ৳5 fee, ৳505 total         |
+| 4   | **Authorize**        | Presses **Approve demo transfer** — or **Cancel**                                | “Approval step. Nothing has been sent.” | The total, until reveal                 |
+| 5   | **Complete**         | Reads the static receipt                                                         | “Simulated transfer complete.”          | Reference and new balance, until reveal |
 
 **The exact example, with private mode on:**
 
-| Field | Value |
-| --- | --- |
-| Recipient | Rahim Ahmed (fictional) |
-| Account | ••2418 (fictional) |
-| Amount | ৳500 |
-| Illustrative fee | ৳5 |
-| **Total deduction** | **৳505** |
-| Demo wallet before → after | ৳5,000 → **৳4,495** |
+| Field                      | Value                   |
+| -------------------------- | ----------------------- |
+| Recipient                  | Rahim Ahmed (fictional) |
+| Account                    | ••2418 (fictional)      |
+| Amount                     | ৳500                    |
+| Illustrative fee           | ৳5                      |
+| **Total deduction**        | **৳505**                |
+| Demo wallet before → after | ৳5,000 → **৳4,495**     |
 
 ### The same screen in Bangla
 
@@ -95,19 +95,19 @@ Switching to **বাংলা** changes the document `lang`, every control labe
 
 Mobile financial services are widely used in Bangladesh. For people who are blind or have low vision, some flows still involve small controls, crowded menus, details that are hard to read, or reliance on someone else.
 
-| Pain point | What it costs the user |
-| --- | --- |
-| **Interfaces that assume sight** | Dense menus, small targets and low-contrast numerals make a routine transfer slow and error-prone. A wrong digit in an account number is expensive and hard to undo. |
-| **Privacy you cannot control** | Balances and amounts read aloud in a shop or a bus can be overheard. Privacy becomes a choice between knowing your own balance and keeping it to yourself. |
-| **Dependence on sighted help** | Handing the device to a relative, shopkeeper or agent exposes the PIN, the balance and the contact list — and makes everyday independence conditional on someone else being available. |
+| Pain point                       | What it costs the user                                                                                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interfaces that assume sight** | Dense menus, small targets and low-contrast numerals make a routine transfer slow and error-prone. A wrong digit in an account number is expensive and hard to undo.                   |
+| **Privacy you cannot control**   | Balances and amounts read aloud in a shop or a bus can be overheard. Privacy becomes a choice between knowing your own balance and keeping it to yourself.                             |
+| **Dependence on sighted help**   | Handing the device to a relative, shopkeeper or agent exposes the PIN, the balance and the contact list — and makes everyday independence conditional on someone else being available. |
 
 **The three pillars, and the pain point each one answers:**
 
-| Pillar | Answers | How it shows up in the mockup |
-| --- | --- | --- |
-| **Conversational guidance** | Interfaces that assume sight | The scripted request demonstrates how a guided task can replace a sequence of menus. |
-| **Adaptive privacy** | Privacy you cannot control | Everything sensitive is masked by default; reveal is deliberate and instantly reversible |
-| **Deterministic Transaction Guardian + explicit authorization** | Dependence on sighted help, and the cost of a mistake | Verification and approval are separate, visible, human-held steps |
+| Pillar                                                          | Answers                                               | How it shows up in the mockup                                                            |
+| --------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Conversational guidance**                                     | Interfaces that assume sight                          | The scripted request demonstrates how a guided task can replace a sequence of menus.     |
+| **Adaptive privacy**                                            | Privacy you cannot control                            | Everything sensitive is masked by default; reveal is deliberate and instantly reversible |
+| **Deterministic Transaction Guardian + explicit authorization** | Dependence on sighted help, and the cost of a mistake | Verification and approval are separate, visible, human-held steps                        |
 
 **Primary audience.** Blind and low-vision adults in Bangladesh who already use mobile financial services. **Potential partners:** MFS providers, banks, fintechs, and disability-inclusion organisations.
 
@@ -124,18 +124,17 @@ The intersection of visual disability and active MFS use is unmeasured here. A m
 
 **The static demo.** The frontend uses HTML, CSS, static assets and client-side scripted UI state. It runs without a build step or runtime package dependencies. The repository also contains documentation and local media-capture tooling.
 
-| Capability | Today (5 Dec 2026) | Planned (11–20 Dec 2026 build window) |
-| --- | --- | --- |
-| Voice input | ❌ Scripted button. **No microphone access requested.** | Speech-to-text with Bangla support |
-| Intent understanding | ❌ Fixed strings in `app.js` | LLM producing a **structured intent object only** |
-| Backend / database | ❌ None. No server, no API call, no storage | FastAPI service with SQLite, written inside the window |
-| Money movement | ❌ Fictional numbers held in page memory | Simulated MFS wallet; real integration only with an approved partner |
-| Audio output | ❌ None. The page is silent | User-confirmed private output (illustrated behaviour) |
-| Data persistence | ❌ None. No cookies, no `localStorage`, no analytics | Server-side, user-scoped |
-| **Authorization** | ✅ **Explicit on-screen approval, already enforced** | Same rule, enforced server-side as well |
+| Capability           | Today (5 Dec 2026)                                      | Planned (11–20 Dec 2026 build window)                                |
+| -------------------- | ------------------------------------------------------- | -------------------------------------------------------------------- |
+| Voice input          | ❌ Scripted button. **No microphone access requested.** | Speech-to-text with Bangla support                                   |
+| Intent understanding | ❌ Fixed strings in `app.js`                            | LLM producing a **structured intent object only**                    |
+| Backend / database   | ❌ None. No server, no API call, no storage             | FastAPI service with SQLite, written inside the window               |
+| Money movement       | ❌ Fictional numbers held in page memory                | Simulated MFS wallet; real integration only with an approved partner |
+| Audio output         | ❌ None. The page is silent                             | User-confirmed private output (illustrated behaviour)                |
+| Data persistence     | ❌ None. No cookies, no `localStorage`, no analytics    | Server-side, user-scoped                                             |
+| **Authorization**    | ✅ **Explicit on-screen approval, already enforced**    | Same rule, enforced server-side as well                              |
 
 **Runtime scope:** the demo uses local static assets and fictional data. It makes no external API calls and requests no microphone access.
-
 
 ---
 
@@ -190,14 +189,14 @@ stateDiagram-v2
     Complete --> Ready: Reset (new masked session)
 ```
 
-| From | Approve | Cancel | Stop | Reset |
-| --- | --- | --- | --- | --- |
-| Ready | *n/a* | *n/a* | no-op | new masked session |
-| Listening | *n/a* | clears, → Ready | cancels queued steps, → Ready | new masked session |
-| Verify | *n/a* | clears, → Ready | clears, → Ready | new masked session |
-| Review | *n/a* | clears, → Ready | clears, → Ready | new masked session |
-| Authorize | **gated**: needs verified + reviewed + reveal on | clears, → Ready | clears, → Ready | new masked session |
-| Complete | no further effect | *n/a* | **keeps the completed receipt** | new masked session |
+| From      | Approve                                          | Cancel          | Stop                            | Reset              |
+| --------- | ------------------------------------------------ | --------------- | ------------------------------- | ------------------ |
+| Ready     | _n/a_                                            | _n/a_           | no-op                           | new masked session |
+| Listening | _n/a_                                            | clears, → Ready | cancels queued steps, → Ready   | new masked session |
+| Verify    | _n/a_                                            | clears, → Ready | clears, → Ready                 | new masked session |
+| Review    | _n/a_                                            | clears, → Ready | clears, → Ready                 | new masked session |
+| Authorize | **gated**: needs verified + reviewed + reveal on | clears, → Ready | clears, → Ready                 | new masked session |
+| Complete  | no further effect                                | _n/a_           | **keeps the completed receipt** | new masked session |
 
 In every row, Cancel and Stop leave the demo wallet unchanged.
 
@@ -207,15 +206,15 @@ In every row, Cancel and Stop leave the demo wallet unchanged.
 
 Every value belongs to exactly one of three tiers. The tier decides whether it appears on screen, whether a screen reader announces it, and whether it is ever requested at all.
 
-| Tier | Examples | How the mockup handles it |
-| --- | --- | --- |
-| 🟢 **Public status** | “Sample request received”, “Balance ready”, “A recipient needs your review” | Shown and announced freely. Carries no amount, name or account number. This is the **only** content that reaches `aria-live`. |
+| Tier                         | Examples                                                                    | How the mockup handles it                                                                                                                                                                            |
+| ---------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🟢 **Public status**         | “Sample request received”, “Balance ready”, “A recipient needs your review” | Shown and announced freely. Carries no amount, name or account number. This is the **only** content that reaches `aria-live`.                                                                        |
 | 🔵 **Opt-in private detail** | Sample balance, recipient name, account suffix, ৳505 total, history amounts | **Absent from page text** until private reveal is enabled. Revealed details can be read using assistive technology and are removed when reveal is turned off. Live announcements use general status. |
-| 🔴 **Never requested** | PIN, OTP, password, real account number, biometrics | No field exists for these anywhere in the mockup, and none is planned for the browser client. |
+| 🔴 **Never requested**       | PIN, OTP, password, real account number, biometrics                         | No field exists for these anywhere in the mockup, and none is planned for the browser client.                                                                                                        |
 
 ![The Transaction Guardian panel in private mode: recipient Rahim Ahmed, account ••2418, amount ৳500, illustrative fee ৳5, and a total to send of ৳505, a note that no action has occurred, a Continue to approval button, the private reveal switch turned on, and three of the four Guardian checks ticked.](docs/media/review-private.png)
 
-<sub>**Text equivalent of the image above:** the Transaction Guardian panel, headed “Private reveal on · Details visible”, listing Recipient *Rahim Ahmed*, Account *••2418*, Amount *৳500*, Illustrative fee *৳5*, and **Total to send ৳505**, followed by “No action has occurred. Nothing has been sent.”, a **Continue to approval** button, and the Guardian checklist with *Request understood*, *Recipient verified by you* and *Amount and fee checked* ticked while *Explicit approval given* is still open. All values fictional.</sub>
+<sub>**Text equivalent of the image above:** the Transaction Guardian panel, headed “Private reveal on · Details visible”, listing Recipient _Rahim Ahmed_, Account _••2418_, Amount _৳500_, Illustrative fee _৳5_, and **Total to send ৳505**, followed by “No action has occurred. Nothing has been sent.”, a **Continue to approval** button, and the Guardian checklist with _Request understood_, _Recipient verified by you_ and _Amount and fee checked_ ticked while _Explicit approval given_ is still open. All values fictional.</sub>
 
 **Private reveal** gives the user control over the details shown on screen. User-confirmed earphone output remains part of the planned product. If the user reveals information, their surroundings and any active assistive technology can affect who sees or hears it.
 
@@ -227,25 +226,25 @@ Every value belongs to exactly one of three tiers. The tier decides whether it a
 
 A **B2B2C** model: the people who most need the companion never pay for it. Revenue comes from the institutions whose accessibility obligations it helps meet.
 
-| Stream | Figure | Status |
-| --- | --- | --- |
-| Accessibility pilots | ৳25,000–৳50,000 per pilot | ⚠️ **Illustrative assumption** from the team brief — not a quoted or contracted price |
-| Institutional subscription | ৳15,000–৳30,000/month | ⚠️ **Illustrative assumption** from the team brief — not a quoted or contracted price |
-| Integration & accessibility-audit contracts | Project-based | No figure assumed; scope would be set per partner |
+| Stream                                      | Figure                    | Status                                                                                |
+| ------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------- |
+| Accessibility pilots                        | ৳25,000–৳50,000 per pilot | ⚠️ **Illustrative assumption** from the team brief — not a quoted or contracted price |
+| Institutional subscription                  | ৳15,000–৳30,000/month     | ⚠️ **Illustrative assumption** from the team brief — not a quoted or contracted price |
+| Integration & accessibility-audit contracts | Project-based             | No figure assumed; scope would be set per partner                                     |
 
 ### SDG alignment and planned measures
 
-| Target | Mapping |
-| --- | --- |
-| **8.10** — expand access to banking and financial services for all | Mobile money is already widely used in Bangladesh. The gap we target is not availability but *independent* use: completing a transfer without handing the device to another person. |
-| **10.2** — empower and promote inclusion, irrespective of disability | The interface is designed around masked details, explicit approval and a keyboard-operable alternative to the scripted voice flow. |
+| Target                                                               | Mapping                                                                                                                                                                             |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **8.10** — expand access to banking and financial services for all   | Mobile money is already widely used in Bangladesh. The gap we target is not availability but _independent_ use: completing a transfer without handing the device to another person. |
+| **10.2** — empower and promote inclusion, irrespective of disability | The interface is designed around masked details, explicit approval and a keyboard-operable alternative to the scripted voice flow.                                                  |
 
-| Planned measure | How it would be assessed | Status |
-| --- | --- | --- |
-| Task completion rate | Share of attempted sample transfers reaching the completion screen in a moderated session | ⚠️ Not yet measured |
-| Unassisted completion | Share completed with no sighted assistance, recorded by the facilitator | ⚠️ Not yet measured |
-| Recipient and amount accuracy | Approved request compared against the task card given to the participant | ⚠️ Not yet measured |
-| Ability to stop before approval | Share of participants who can abandon a flow on request, at any step | ⚠️ Not yet measured |
+| Planned measure                   | How it would be assessed                                                                                   | Status               |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
+| Task completion rate              | Share of attempted sample transfers reaching the completion screen in a moderated session                  | ⚠️ Not yet measured  |
+| Unassisted completion             | Share completed with no sighted assistance, recorded by the facilitator                                    | ⚠️ Not yet measured  |
+| Recipient and amount accuracy     | Approved request compared against the task card given to the participant                                   | ⚠️ Not yet measured  |
+| Ability to stop before approval   | Share of participants who can abandon a flow on request, at any step                                       | ⚠️ Not yet measured  |
 | Safe handling of sensitive values | Check that public announcements carry general status and that sample data stays hidden while reveal is off | UI verification item |
 
 ### Limitations we are not hiding
@@ -271,12 +270,12 @@ Run the command from the folder containing `index.html`, then open `http://local
 
 ### Stack and file map
 
-| | |
-| --- | --- |
-| **Runtime stack** | HTML5, CSS3 (custom properties, grid, flexbox), vanilla ES5-compatible JavaScript |
-| **Runtime dependencies** | **None.** No framework, no bundler, no package manager, no CDN |
-| **Fonts** | System font stacks only; Bengali falls back to any locally installed Bengali face |
-| **Graphics** | Self-authored SVG and CSS; no stock imagery, no AI-generated images |
+|                          |                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| **Runtime stack**        | HTML5, CSS3 (custom properties, grid, flexbox), vanilla ES5-compatible JavaScript |
+| **Runtime dependencies** | **None.** No framework, no bundler, no package manager, no CDN                    |
+| **Fonts**                | System font stacks only; Bengali falls back to any locally installed Bengali face |
+| **Graphics**             | Self-authored SVG and CSS; no stock imagery, no AI-generated images               |
 
 ```
 drishti-pay/
@@ -328,7 +327,7 @@ Requires FFmpeg on `PATH`. Bangla glyphs render only if the capture machine has 
 
 **Team Bela Biscuit** · Aethermind 2026 National Innovation Challenge
 
-License: [MIT](LICENSE) —  which requires an open-source license such as MIT or Apache 2.0. The team retains 100 % ownership of the product and code.
+License: [MIT](LICENSE) — which requires an open-source license such as MIT or Apache 2.0. The team retains 100 % ownership of the product and code.
 
 ---
 
@@ -338,29 +337,29 @@ License: [MIT](LICENSE) —  which requires an open-source license such as MIT o
 
 Rulebook §7.2 disclosure:
 
-| Item | Used for | Version / provenance | License |
-| --- | --- | --- | --- |
-| **Playwright and Chromium** | Capture-only: screenshots and GIF frames from the mockup | Local documentation capture | Playwright: Apache-2.0; Chromium: bundled open-source licenses |
-| **FFmpeg** | Capture-only: GIF palette generation and encoding | System binary at capture time | LGPL/GPL (as distributed) |
-| **Runtime dependencies** | — | **None.** No framework, library, CDN, font file or remote asset is loaded by the deployed site | — |
-| **Outside APIs** | — | The static demo makes no external API calls | — |
-| **Speech / LLM / TTS services** | — | **None used.** Listed in [§5](#5-planned-architecture-and-the-model-authority-boundary) as *proposed* build-phase components only; no provider has been selected or integrated | — |
-| **Repository media** | Shows the scripted frontend | `docs/media/` contains GIF and screenshot captures of the mockup with fictional data | MIT (this repo) |
-| **Analytics / tracking / cookies** | — | **None.** No cookies, no `localStorage`, no telemetry | — |
+| Item                               | Used for                                                 | Version / provenance                                                                                                                                                           | License                                                        |
+| ---------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| **Playwright and Chromium**        | Capture-only: screenshots and GIF frames from the mockup | Local documentation capture                                                                                                                                                    | Playwright: Apache-2.0; Chromium: bundled open-source licenses |
+| **FFmpeg**                         | Capture-only: GIF palette generation and encoding        | System binary at capture time                                                                                                                                                  | LGPL/GPL (as distributed)                                      |
+| **Runtime dependencies**           | —                                                        | **None.** No framework, library, CDN, font file or remote asset is loaded by the deployed site                                                                                 | —                                                              |
+| **Outside APIs**                   | —                                                        | The static demo makes no external API calls                                                                                                                                    | —                                                              |
+| **Speech / LLM / TTS services**    | —                                                        | **None used.** Listed in [§5](#5-planned-architecture-and-the-model-authority-boundary) as _proposed_ build-phase components only; no provider has been selected or integrated | —                                                              |
+| **Repository media**               | Shows the scripted frontend                              | `docs/media/` contains GIF and screenshot captures of the mockup with fictional data                                                                                           | MIT (this repo)                                                |
+| **Analytics / tracking / cookies** | —                                                        | **None.** No cookies, no `localStorage`, no telemetry                                                                                                                          | —                                                              |
 
 > **Pitch architecture.** React/Vite, FastAPI, SQLite, speech recognition and private audio describe the proposed build-phase system. The submitted Round 1 demo runs as a static frontend.
 
 <details>
 <summary><strong>Planned technical stack (build phase only — not in this repository)</strong></summary>
 
-| Layer | Proposed | Note |
-| --- | --- | --- |
-| Client | React + Vite, as a PWA | Would replace this static page after 11 Dec |
-| API | Python, FastAPI | Written inside the build window |
-| Storage | SQLite | Written inside the build window |
-| Speech-to-text | To be selected, with Bangla support | **No provider chosen or contacted** |
-| Intent parsing | LLM constrained to emit a structured intent object | Never granted approval or execution authority |
-| Wallet | Simulated MFS wallet | Real integration only under an approved partnership |
+| Layer          | Proposed                                           | Note                                                |
+| -------------- | -------------------------------------------------- | --------------------------------------------------- |
+| Client         | React + Vite, as a PWA                             | Would replace this static page after 11 Dec         |
+| API            | Python, FastAPI                                    | Written inside the build window                     |
+| Storage        | SQLite                                             | Written inside the build window                     |
+| Speech-to-text | To be selected, with Bangla support                | **No provider chosen or contacted**                 |
+| Intent parsing | LLM constrained to emit a structured intent object | Never granted approval or execution authority       |
+| Wallet         | Simulated MFS wallet                               | Real integration only under an approved partnership |
 
 None of the above exists in this repository today, and none may be written before 11 December 2026, 12:00 PM Bangladesh time.
 
@@ -368,30 +367,226 @@ None of the above exists in this repository today, and none may be written befor
 
 ---
 
-## 10. AI-Assisted Development Tools
+## 10. AI-Assisted Development Tools (For Round 1)
 
 AI tools supported different stages of project development and content creation.
 
-| Tool | Purpose |
-| --- | --- |
-| Claude (Anthropic) | YouTube project video creation |
-| GPT (ChatGPT) | Pitch deck content and design assistance |
-| GPT (ChatGPT) | Frontend development assistance, UI concepts, project brief and README editing |
-| Claude (Anthropic) | Frontend development assistance, documentation and capture tooling |
+| Tool               | Purpose                                                                        |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Claude (Anthropic) | YouTube project video creation                                                 |
+| GPT (ChatGPT)      | Pitch deck content and design assistance                                       |
+| GPT (ChatGPT)      | Frontend development assistance, UI concepts, project brief and README editing |
+| Claude (Anthropic) | Frontend development assistance, documentation and capture tooling             |
 
 The team used these tools for development, content preparation and presentation. The deployed Round 1 demo runs entirely as a static frontend. Rulebook §7.2 requires a visible label or watermark on fully AI-generated images or videos.
 
 ---
 
-## 11. Future Development
+## 11. Proposed Technology Stack
 
-- Improve Bengali speech recognition and synthesis.
-- Fine-tune models if evaluation identifies a clear need.
-- Introduce continuous streaming voice interaction.
-- Improve regional accent and noisy-environment handling.
-- Develop native Android accessibility capabilities.
-- Pursue provider-approved MFS API/SDK integrations.
-- Expand support for additional financial services.
+| Component          | Technology                                  |
+| ------------------ | ------------------------------------------- |
+| Backend            | Python + FastAPI                            |
+| Database           | PostgreSQL / Supabase                       |
+| Speech-to-Text     | OpenAI Whisper Small                        |
+| Alternative ASR    | AI4Bharat IndicConformer                    |
+| Text-to-Speech     | Mithi Tiny                                  |
+| Alternative TTS    | Tiny-Swara                                  |
+| Intent Recognition | Python-based rule system                    |
+| Optional NLP Model | BanglaBERT Small                            |
+| ML Framework       | PyTorch + Hugging Face                      |
+| Experimentation    | Kaggle / Google Colab                       |
+| Version Control    | GitHub                                      |
+| Deployment         | Vercel / Netlify + suitable backend hosting |
+
+Model choices are preliminary and subject to evaluation, compatibility and license verification.
+
+---
+
+## 12. AI Models
+
+দৃষ্টি Pay uses pretrained, openly available models to minimize paid API dependency and computational costs.
+
+### Speech-to-Text (ASR)
+
+**Primary: Whisper Small**
+
+Converts the user's spoken Bangla into text.
+
+Alternative:
+
+- AI4Bharat IndicConformer (Bengali)
+
+### Text-to-Speech (TTS)
+
+**Primary: Mithi Tiny**
+
+Converts the assistant's text responses into spoken Bangla.
+
+Alternative:
+
+- Tiny-Swara
+
+### Intent Recognition
+
+**Primary: Rule-based Python system**
+
+Identifies user commands and extracts relevant information.
+
+Examples:
+
+- "আমার ব্যালেন্স দেখাও" → CHECK_BALANCE
+- "রহিমকে ৫০০ টাকা পাঠাও" → SEND_MONEY
+- "শেষের লেনদেন দেখাও" → TRANSACTION_HISTORY
+
+Optional upgrade:
+
+- BanglaBERT Small, fine-tuned for financial command classification if required.
+
+### Transaction Processing
+
+A custom Python-based workflow engine handles:
+
+- Recipient validation
+- Amount validation
+- Fee calculation
+- Transaction confirmation
+- Simulated transaction processing
+
+Financial authorization is handled through deterministic application logic, not generative AI.
+
+---
+
+## 13. AI Training Strategy
+
+We do not plan to train large AI models from scratch.
+
+Our approach:
+
+1. Download and use pretrained models.
+2. Benchmark their performance using Bangla financial conversations.
+3. Identify weaknesses in speech recognition, pronunciation and command understanding.
+4. Fine-tune selected models only if necessary.
+5. Evaluate the results before choosing the final models.
+
+| Model            | Initial Approach     | Possible Training                            |
+| ---------------- | -------------------- | -------------------------------------------- |
+| Whisper Small    | Pretrained inference | ASR fine-tuning if justified                 |
+| IndicConformer   | Pretrained inference | ASR fine-tuning if justified                 |
+| Mithi Tiny       | Pretrained inference | Bengali TTS adaptation if supported          |
+| Tiny-Swara       | Pretrained inference | Bengali TTS adaptation if supported          |
+| BanglaBERT Small | Optional             | Fine-tuning for financial intent recognition |
+
+Fine-tuning will depend on dataset availability, computational resources and evaluation results.
+
+---
+
+## 14. AI Communication Architecture
+
+The models will run through our Python backend rather than relying on paid external AI APIs.
+
+### Communication Flow
+
+1. React captures the user's microphone input.
+2. Audio is sent to the FastAPI backend.
+3. Whisper processes the audio and returns text.
+4. The conversation manager maintains the current conversation context.
+5. Intent recognition identifies the requested action and extracts relevant details.
+6. The transaction engine validates and processes the requested workflow.
+7. Mithi generates spoken Bangla responses.
+8. The generated audio is returned to the frontend and played to the user.
+
+### Proposed Backend Endpoints
+
+| Endpoint                   | Purpose                           |
+| -------------------------- | --------------------------------- |
+| `/api/speech-to-text`      | Processes audio through Whisper   |
+| `/api/command`             | Extracts user intent and entities |
+| `/api/text-to-speech`      | Generates speech through Mithi    |
+| `/api/transaction/confirm` | Confirms simulated transactions   |
+
+The backend coordinates the models. Whisper and Mithi do not communicate directly with each other.
+
+---
+
+## 15. Real-Time Conversational Workflow
+
+দৃষ্টি Pay is designed to support natural, back-and-forth voice conversations.
+
+### Example Interaction
+
+**User:** "রহিমকে ৫০০ টাকা পাঠাও।"
+
+**AI:** "রহিম আহমেদকে ৫০০ টাকা পাঠাতে চান?"
+
+**User:** "হ্যাঁ, কিন্তু চার্জ কত?"
+
+**AI:** "চার্জ ৫ টাকা। মোট ৫০৫ টাকা দিতে হবে।"
+
+**User:** "ঠিক আছে, পাঠাও।"
+
+**AI:** Requests explicit final confirmation before processing the simulated transaction.
+
+The conversation manager maintains context so users can ask follow-up questions without restarting the entire workflow.
+
+### Interaction Approach
+
+The initial MVP will use turn-based conversational voice:
+
+- User speaks.
+- AI processes the request.
+- AI responds through speech.
+- User speaks again.
+
+Continuous streaming, voice activity detection and interruption support may be introduced in future versions.
+
+---
+
+## 16. Transaction Safety & Privacy
+
+Financial accessibility must not compromise user security.
+
+Our proposed safeguards include:
+
+- Read back the recipient, amount, fee and total.
+- Require explicit confirmation before irreversible actions.
+- Provide Confirm and Cancel controls.
+- Never speak, transcribe or send PINs to an AI model.
+- Keep authentication separate from AI processing.
+- Provide voice cancellation and privacy-aware audio output.
+- Use accessible interface elements and test compatibility with screen readers.
+
+The initial prototype will demonstrate these safeguards using simulated transactions.
+
+---
+
+## 17. Model Evaluation
+
+Models will be evaluated independently before selecting the final configuration.
+
+| Component            | Evaluation Metrics                                 |
+| -------------------- | -------------------------------------------------- |
+| Speech-to-Text       | Word Error Rate (WER), name and amount recognition |
+| Text-to-Speech       | Pronunciation clarity and intelligibility          |
+| Intent Recognition   | Precision, Recall and F1-score                     |
+| Transaction Guardian | Recipient and amount verification accuracy         |
+| Complete Workflow    | Successful task completion rate                    |
+
+Special attention will be given to Bangla pronunciation, regional accents, background noise, financial names and numeric expressions.
+
+If a model performs poorly, we will document its limitations, investigate possible improvements and compare alternative models.
+
+---
+
+## 18. Development & Experimentation
+
+- Pretrained model files will be obtained from official repositories or Hugging Face.
+- Kaggle and Google Colab may be used for experimentation and fine-tuning, subject to free-tier availability.
+- PyTorch and Hugging Face will support model evaluation and optional fine-tuning.
+- No paid AI API dependency is planned for the core MVP inference pipeline.
+- Model licenses and redistribution requirements will be checked before deployment.
+
+Free experimentation environments are not intended to serve as permanent production infrastructure.
 
 ---
 
