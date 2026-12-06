@@ -29,7 +29,9 @@ No backend, no database, no API integration, no AI/ML implementation, no microph
 | [6. Privacy handling](#6-privacy-handling) | Three-tier matrix |
 | [7. Business, SDG and limitations](#7-business-model-sdg-impact-and-limitations) | Revenue, roadmap, measures |
 | [8. Quick start, stack and hosting](#8-quick-start-stack-and-hosting) | Run it locally, deploy it |
-| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) |  |
+| [9. AI, API and third-party disclosure](#9-ai-api-and-third-party-disclosure) | Runtime and third-party tools |
+| [10. AI-Assisted Development Tools](#10-ai-assisted-development-tools) | Frontend, pitch deck and video credits |
+| [11. Future Development](#11-future-development) | Planned accessibility and financial-service features |
 
 ### Design and language
 
@@ -134,7 +136,6 @@ The intersection of visual disability and active MFS use is unmeasured here. A m
 
 **Runtime scope:** the demo uses local static assets and fictional data. It makes no external API calls and requests no microphone access.
 
-Per Rulebook §5.3, all functional backend logic, database schemas, API integrations and AI/ML implementations are banned before **11 December 2026, 12:00 PM**. This repository holds the Round 1 static frontend exemption only. Build-phase planning lives in Markdown and diagrams, never in executable code.
 
 ---
 
@@ -232,16 +233,6 @@ A **B2B2C** model: the people who most need the companion never pay for it. Reve
 | Institutional subscription | ৳15,000–৳30,000/month | ⚠️ **Illustrative assumption** from the team brief — not a quoted or contracted price |
 | Integration & accessibility-audit contracts | Project-based | No figure assumed; scope would be set per partner |
 
-### Validation and partner roadmap
-
-| When | Milestone |
-| --- | --- |
-| **Now (Round 1)** | Static mockup, pitch and technical plan. |
-| **11 Dec 2026, 12:00 PM to 20 Dec 2026, 11:59 PM (Bangladesh time)** | *If qualified:* React/Vite client, FastAPI service, SQLite, speech-to-text and intent parsing. Record commits on **at least 8 of the 10 days**, with every coding member pushing from their own GitHub account (Rulebook §§5.1–5.3). |
-| **After the competition** | A small moderated pilot with consenting blind and low-vision participants, run with a disability-inclusion partner. |
-| **Later** | An approved MFS or banking partnership, under that provider's compliance review. **No provider has committed to anything today.** |
-| **Scale** | Reusable provider modules — a shared companion layer others adopt without rebuilding the guardian or the privacy model. |
-
 ### SDG alignment and planned measures
 
 | Target | Mapping |
@@ -337,20 +328,18 @@ Requires FFmpeg on `PATH`. Bangla glyphs render only if the capture machine has 
 
 **Team Bela Biscuit** · Aethermind 2026 National Innovation Challenge
 
-License: [MIT](LICENSE) — per Rulebook §7.1, which requires an open-source license such as MIT or Apache 2.0. The team retains 100 % ownership of the product and code.
+License: [MIT](LICENSE) —  which requires an open-source license such as MIT or Apache 2.0. The team retains 100 % ownership of the product and code.
 
 ---
 
 ## 9. AI, API and third-party disclosure
 
-**The project idea, product decisions and demo direction come from Team Bela Biscuit. Claude assisted with implementation and documentation under the team’s direction.**
+**The project idea, product decisions and demo direction come from Team Bela Biscuit.** See [§10](#10-ai-assisted-development-tools) for the tools that assisted the team.
 
 Rulebook §7.2 disclosure:
 
 | Item | Used for | Version / provenance | License |
 | --- | --- | --- | --- |
-| **Claude (Anthropic)** | Assisted with drafting and refining the Round 1 frontend, documentation and capture tooling | Used under the team’s direction | Repository code is MIT-licensed |
-| **ChatGPT (OpenAI)** | Assisted with the project brief, UI reference concepts and README editing | Preparation and documentation | — |
 | **Playwright and Chromium** | Capture-only: screenshots and GIF frames from the mockup | Local documentation capture | Playwright: Apache-2.0; Chromium: bundled open-source licenses |
 | **FFmpeg** | Capture-only: GIF palette generation and encoding | System binary at capture time | LGPL/GPL (as distributed) |
 | **Runtime dependencies** | — | **None.** No framework, library, CDN, font file or remote asset is loaded by the deployed site | — |
@@ -360,8 +349,6 @@ Rulebook §7.2 disclosure:
 | **Analytics / tracking / cookies** | — | **None.** No cookies, no `localStorage`, no telemetry | — |
 
 > **Pitch architecture.** React/Vite, FastAPI, SQLite, speech recognition and private audio describe the proposed build-phase system. The submitted Round 1 demo runs as a static frontend.
-
-<!-- If AI tools were used for the pitch audio, images or video, disclose their actual names and roles here. Fully AI-generated images or videos require a visible label or watermark under Rulebook §7.2. --
 
 <details>
 <summary><strong>Planned technical stack (build phase only — not in this repository)</strong></summary>
@@ -379,7 +366,37 @@ None of the above exists in this repository today, and none may be written befor
 
 </details>
 
+---
 
+## 10. AI-Assisted Development Tools
+
+AI tools supported different stages of project development and content creation.
+
+| Tool | Purpose |
+| --- | --- |
+| Claude (Anthropic) | YouTube project video creation |
+| GPT (ChatGPT) | Pitch deck content and design assistance |
+| GPT (ChatGPT) | Frontend development assistance, UI concepts, project brief and README editing |
+| Claude (Anthropic) | Frontend development assistance, documentation and capture tooling |
+
+The team used these tools for development, content preparation and presentation. The deployed Round 1 demo runs entirely as a static frontend. Rulebook §7.2 requires a visible label or watermark on fully AI-generated images or videos.
+
+---
+
+## 11. Future Development
+
+- Improve Bengali speech recognition and synthesis.
+- Fine-tune models if evaluation identifies a clear need.
+- Introduce continuous streaming voice interaction.
+- Improve regional accent and noisy-environment handling.
+- Develop native Android accessibility capabilities.
+- Pursue provider-approved MFS API/SDK integrations.
+- Expand support for additional financial services.
+
+---
+
+**Project Vision**  
+Financial independence should not depend on sight.
 
 <div align="center">
 
